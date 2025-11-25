@@ -1,0 +1,31 @@
+meta {
+  name: PatchSystemUser
+  type: http
+  seq: 6
+}
+
+patch {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/systemusers(da8cc81f-1f5c-f011-bec2-0022480876c8)
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{dv_token}}
+}
+
+body:json {
+  {
+    "firstname": "Robert",
+    "lastname": "Burai",
+    "businessunitid@odata.bind": "/businessunits(c9e85d8b-8fa0-ec11-b400-000d3a58d68e)"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

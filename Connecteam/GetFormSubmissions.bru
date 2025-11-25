@@ -1,0 +1,63 @@
+meta {
+  name: GetFormSubmissions
+  type: http
+  seq: 14
+}
+
+get {
+  url: https://api.connecteam.com/forms/v1/forms/10386293/form-submissions?limit=100&offset=0
+  body: none
+  auth: inherit
+}
+
+params:query {
+  limit: 100
+  offset: 0
+}
+
+headers {
+  X-API-KEY: 1ad9a5bf-9125-47e5-88f5-74a3cb6eff8c
+  content-type: application/json
+  accept: application/json
+}
+
+script:post-response {
+  // Parse JSON response
+  let data = res.getBody();
+  
+  // Replace with your target questionId
+  const targetQuestionId = "26b8f4fc-8959-b2d6-f362-4d093671b7ee";
+  
+  let table = [];
+  
+  // Loop through submissions
+  data.forEach(sub => {
+      let answer = null;
+  
+      // Check questions array (adjust path if different in your API)
+      if (sub.answers) {
+          let match = sub.answers.find(a => a.questionId === targetQuestionId);
+          if (match) {
+              answer = match.value || null;
+          }
+      }
+  
+      table.push({
+          formSubmissionId: sub.formSubmissionId,
+          value: answer
+      });
+  });
+  
+  // Output in Postman Console
+  console.table(table);
+  
+  // Also save as test result
+  test("Extracted values", function () {
+      expect(table.length).to.be.above(0);
+      console.log("Extracted Table:", table);
+  });
+}
+
+settings {
+  encodeUrl: true
+}

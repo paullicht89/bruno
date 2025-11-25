@@ -1,0 +1,19 @@
+meta {
+  name: GetAllSites
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

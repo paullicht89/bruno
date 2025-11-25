@@ -1,0 +1,37 @@
+meta {
+  name: CreateRecord(s)
+  type: http
+  seq: 6
+}
+
+post {
+  url: https://api.airtable.com/v0/appxJZBDtaEh9OYAj/tblFj2T0xUk4vvp1Z
+  body: json
+  auth: bearer
+}
+
+headers {
+  ~Authorization: Bearer patcVSNdLbqcVGCk2
+}
+
+auth:bearer {
+  token: patXNuyUovTVrhOYj.42666fe39361be4e4bffa3b17959ef54a4a27bc857d245292037212bbcfb1ed0
+}
+
+body:json {
+  {
+      "records": [
+        {
+          "fields": {
+            "Name": "333 Post St",
+            "FormID": "123",
+            "Created": "2022-09-12T21:03:48.000Z"
+          }
+        }
+      ]
+    }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,35 @@
+meta {
+  name: UpdateRecord
+  type: http
+  seq: 7
+}
+
+patch {
+  url: https://api.airtable.com/v0/appxJZBDtaEh9OYAj/tblFj2T0xUk4vvp1Z/rec1R4WL4eJT4AVIg
+  body: json
+  auth: bearer
+}
+
+headers {
+  ~Authorization: Bearer patcVSNdLbqcVGCk2
+}
+
+auth:bearer {
+  token: patXNuyUovTVrhOYj.42666fe39361be4e4bffa3b17959ef54a4a27bc857d245292037212bbcfb1ed0
+}
+
+body:json {
+  {
+      "data": [
+        {
+          "fields": {
+            "Name": "333 Post Street"
+          }
+        }
+      ]
+    }
+}
+
+settings {
+  encodeUrl: true
+}

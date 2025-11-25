@@ -1,0 +1,23 @@
+meta {
+  name: GetMetaData
+  type: http
+  seq: 7
+}
+
+get {
+  url: GET https://lcdelevator.crm.dynamics.com/api/data/v9.2/$metadata
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{dv_token}}
+}
+
+settings {
+  encodeUrl: true
+}

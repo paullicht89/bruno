@@ -1,0 +1,21 @@
+meta {
+  name: GetTimeClocks
+  type: http
+  seq: 6
+}
+
+get {
+  url: https://api.connecteam.com/time-clock/v1/time-clocks
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: 1ad9a5bf-9125-47e5-88f5-74a3cb6eff8c
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}

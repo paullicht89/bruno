@@ -1,0 +1,19 @@
+meta {
+  name: GetExcelTableRows Copy
+  type: http
+  seq: 21
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites/{{site_timesheetHRReports}}/drives/{{drives_timesheetsDrive}}/items/{{item_2025TimeExports}}/workbook/tables/jobs/rows
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

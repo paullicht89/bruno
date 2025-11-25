@@ -1,0 +1,20 @@
+meta {
+  name: GetCategory
+  type: http
+  seq: 8
+}
+
+get {
+  url: https://api.bricklink.com/api/store/v1/categories/65
+  body: none
+  auth: none
+}
+
+headers {
+  ~Authorization: OAuth realm=""
+  ~oauth_consumer_key: 
+}
+
+settings {
+  encodeUrl: true
+}

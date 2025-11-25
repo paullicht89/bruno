@@ -1,0 +1,29 @@
+meta {
+  name: GenerateUploadURL
+  type: http
+  seq: 17
+}
+
+post {
+  url: https://api.connecteam.com/attachments/v1/files/generate-upload-url
+  body: json
+  auth: inherit
+}
+
+headers {
+  accept: application/json
+  content-type: application/json
+  X-API-KEY: {{key}}
+}
+
+body:json {
+  {
+          "fileName": "example.pdf",
+          "fileTypeHint": "application/pdf",
+          "featureType": "users"
+        }
+}
+
+settings {
+  encodeUrl: true
+}

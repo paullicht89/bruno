@@ -1,0 +1,19 @@
+meta {
+  name: GetIntuneEnrollmentProfiles
+  type: http
+  seq: 11
+}
+
+get {
+  url: https://graph.microsoft.com/beta/deviceManagement/deviceEnrollmentConfigurations
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

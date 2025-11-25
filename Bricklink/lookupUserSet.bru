@@ -1,0 +1,24 @@
+meta {
+  name: lookupUserSet
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://rebrickable.com/api/v3/users/{{userToken}}/sets/10274-1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~Authorization: 
+}
+
+headers {
+  Accept: application/json
+  Authorization: key ea5bb5dc9b769b30ca9c2202dc657a3e
+}
+
+settings {
+  encodeUrl: true
+}

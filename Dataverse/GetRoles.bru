@@ -1,0 +1,1177 @@
+meta {
+  name: GetRoles
+  type: http
+  seq: 8
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/roles?$select=roleid,name
+  body: none
+  auth: bearer
+}
+
+params:query {
+  $select: roleid,name
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{dv_token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: GetMetaData Copy
+  
+  request: {
+    url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/roles?$select=roleid,name
+    method: GET
+    mode: none
+    params:query: {
+      $select: roleid,name
+    }
+  
+    headers: {
+      Accept: application/json
+    }
+  }
+  
+  response: {
+    headers: {
+      Cache-Control: no-cache
+      Allow: OPTIONS,GET,HEAD,POST
+      Content-Type: application/json; odata.metadata=minimal
+      Content-Encoding: br
+      Expires: -1
+      Vary: Accept-Encoding
+      x-ms-service-request-id: 98a74404-3bc8-4199-8811-3fdc95ef0a6c
+      Strict-Transport-Security: max-age=31536000; includeSubDomains
+      REQ_ID: 98a74404-3bc8-4199-8811-3fdc95ef0a6c
+      CRM.ServiceId: CRMAppPool
+      AuthActivityId: 7560cacc-209c-418a-951f-08187bb8963e
+      x-ms-dop-hint: 48
+      x-ms-ratelimit-time-remaining-xrm-requests: 1,199.78
+      x-ms-ratelimit-burst-remaining-xrm-requests: 7998
+      mise-correlation-id: d841099d-2cf7-48a1-b574-265d3f893ef0
+      X-Content-Type-Options: nosniff
+      OData-Version: 4.0
+      X-Source: 1931212223123164601591752162416116011314111820397361711816985102145113241182221661142
+      X-Source: 14713442146179262570179740177182444719219173230231321541071373519813521823385227213
+      Public: OPTIONS,GET,HEAD,POST
+      Date: Mon, 07 Jul 2025 17:10:13 GMT
+      Content-Length: 7761
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "@odata.context": "https://lcdelevator.crm.dynamics.com/api/data/v9.2/$metadata#roles(roleid,name)",
+            "value": [
+                {
+                    "@odata.etag": "W/\"1985068\"",
+                    "name": "Field Service - Dispatcher",
+                    "roleid": "d008bfde-da92-e111-9d8c-000c2959f9b8"
+                },
+                {
+                    "@odata.etag": "W/\"103532616\"",
+                    "name": "Omnichannel Administrator",
+                    "roleid": "f7f90019-dc14-e911-816a-000d3a069ebd"
+                },
+                {
+                    "@odata.etag": "W/\"1985069\"",
+                    "name": "Forecast user",
+                    "roleid": "c30c8811-9519-e911-817c-000d3a0718d1"
+                },
+                {
+                    "@odata.etag": "W/\"54506523\"",
+                    "name": "Forecast manager",
+                    "roleid": "e739f82a-9519-e911-817c-000d3a0718d1"
+                },
+                {
+                    "@odata.etag": "W/\"96228853\"",
+                    "name": "Approvals User",
+                    "roleid": "b9b08637-acf6-e711-a95a-000d3a11f5ee"
+                },
+                {
+                    "@odata.etag": "W/\"96921826\"",
+                    "name": "Export Customizations (Solution Checker)",
+                    "roleid": "4931681d-8163-e811-a965-000d3a11fe32"
+                },
+                {
+                    "@odata.etag": "W/\"18471561\"",
+                    "name": "(Deprecated) Metadata Store Reader",
+                    "roleid": "d88a1b99-fea8-eb11-8237-000d3a1ae7b4"
+                },
+                {
+                    "@odata.etag": "W/\"78247090\"",
+                    "name": "Bot Author",
+                    "roleid": "e0d2794e-82f3-e811-a951-000d3a1bcf17"
+                },
+                {
+                    "@odata.etag": "W/\"96921997\"",
+                    "name": "Solution Checker",
+                    "roleid": "e05075eb-9d74-e811-a95c-000d3a1c53e4"
+                },
+                {
+                    "@odata.etag": "W/\"83012366\"",
+                    "name": "D365ChannelDefinitions Admin",
+                    "roleid": "19014756-5407-ed11-82e4-000d3a1f71e3"
+                },
+                {
+                    "@odata.etag": "W/\"87384297\"",
+                    "name": "Trusted External User",
+                    "roleid": "3f56e184-0123-ec11-b6e6-000d3a303477"
+                },
+                {
+                    "@odata.etag": "W/\"87470004\"",
+                    "name": "FB - Resco Inspection User",
+                    "roleid": "7211c822-91dd-ea11-a813-000d3a315106"
+                },
+                {
+                    "@odata.etag": "W/\"87469881\"",
+                    "name": "FB - Resco Inspection Manager",
+                    "roleid": "4c46c65a-91dd-ea11-a813-000d3a315106"
+                },
+                {
+                    "@odata.etag": "W/\"1985076\"",
+                    "name": "Customer Voice - Add on",
+                    "roleid": "90bb098b-d3b6-ea11-a812-000d3a31eec8"
+                },
+                {
+                    "@odata.etag": "W/\"87526734\"",
+                    "name": "FIELDBOSS - Invoice Download",
+                    "roleid": "5b1ebd2f-55b2-ef11-b8e9-000d3a3327e6"
+                },
+                {
+                    "@odata.etag": "W/\"87382510\"",
+                    "name": "FIELDBOSS 6.0 Invoice Downloader",
+                    "roleid": "048482f8-0ea1-ef11-8a6a-000d3a33569f"
+                },
+                {
+                    "@odata.etag": "W/\"58203876\"",
+                    "name": "Sustainability BusinessUnit - ingest - full access Role",
+                    "roleid": "180b3494-0503-ed11-82e6-000d3a33db7e"
+                },
+                {
+                    "@odata.etag": "W/\"89127217\"",
+                    "name": "LCD - Data Import",
+                    "roleid": "b0d2aef7-333b-ed11-9db0-000d3a36b2ec"
+                },
+                {
+                    "@odata.etag": "W/\"103574741\"",
+                    "name": "Environment Maker",
+                    "roleid": "d58407f2-48d5-e711-a82c-000d3a37c848"
+                },
+                {
+                    "@odata.etag": "W/\"1985100\"",
+                    "name": "Playbook User",
+                    "roleid": "4178df9e-4ea5-e811-8149-000d3a3a2731"
+                },
+                {
+                    "@odata.etag": "W/\"1985101\"",
+                    "name": "Playbook Manager",
+                    "roleid": "4178df9e-4ea5-e811-8149-000d3a3a2732"
+                },
+                {
+                    "@odata.etag": "W/\"22959168\"",
+                    "name": "FIELDBOSS Customer Service",
+                    "roleid": "cad794b3-efb6-ea11-a812-000d3a3ab486"
+                },
+                {
+                    "@odata.etag": "W/\"85871095\"",
+                    "name": "CCI admin",
+                    "roleid": "a1801436-efd6-e811-a96e-000d3a3ab886"
+                },
+                {
+                    "@odata.etag": "W/\"91163420\"",
+                    "name": "App Profile Manager Administrator",
+                    "roleid": "4758a2be-ccd8-ea11-a813-000d3a579805"
+                },
+                {
+                    "@odata.etag": "W/\"91163507\"",
+                    "name": "App Profile User",
+                    "roleid": "61649654-ced8-ea11-a813-000d3a579805"
+                },
+                {
+                    "@odata.etag": "W/\"37137706\"",
+                    "name": "System Administrator",
+                    "roleid": "cde85d8b-8fa0-ec11-b400-000d3a58d68e"
+                },
+                {
+                    "@odata.etag": "W/\"75139517\"",
+                    "name": "Delegate",
+                    "roleid": "13ec5d8b-8fa0-ec11-b400-000d3a58d68e"
+                },
+                {
+                    "@odata.etag": "W/\"101318808\"",
+                    "name": "Support User",
+                    "roleid": "57ec5d8b-8fa0-ec11-b400-000d3a58d68e"
+                },
+                {
+                    "@odata.etag": "W/\"103574561\"",
+                    "name": "Basic User",
+                    "roleid": "1ded5d8b-8fa0-ec11-b400-000d3a58d68e"
+                },
+                {
+                    "@odata.etag": "W/\"59865936\"",
+                    "name": "System Customizer",
+                    "roleid": "1eed5d8b-8fa0-ec11-b400-000d3a58d68e"
+                },
+                {
+                    "@odata.etag": "W/\"89127499\"",
+                    "name": "RESCO Mobile Access",
+                    "roleid": "8c4c6e84-75a4-ec11-983f-000d3a5af927"
+                },
+                {
+                    "@odata.etag": "W/\"92492822\"",
+                    "name": "LCD - Testing Authority",
+                    "roleid": "0642451b-8a1b-f011-998a-000d3a5cb0d4"
+                },
+                {
+                    "@odata.etag": "W/\"80063065\"",
+                    "name": "Analytics Report Author",
+                    "roleid": "5d654478-ef8d-ec11-b3fe-000d3a5cee94"
+                },
+                {
+                    "@odata.etag": "W/\"2652644\"",
+                    "name": "DataLakeWorkspaceAppAccess",
+                    "roleid": "edfcbfd2-358f-ea11-a81f-000d3a6eafd3"
+                },
+                {
+                    "@odata.etag": "W/\"1985161\"",
+                    "name": "EAC App Access",
+                    "roleid": "2c321cf0-f096-ea11-a81a-000d3a6ecd99"
+                },
+                {
+                    "@odata.etag": "W/\"17545270\"",
+                    "name": "Desktop Flow Machine Configuration Admin",
+                    "roleid": "6b860c71-0e4e-ec11-b1b5-000d3a6ed5b3"
+                },
+                {
+                    "@odata.etag": "W/\"17860991\"",
+                    "name": "(Deprecated) Marketing Realtime Feature Configuration Administrator",
+                    "roleid": "5a8c8098-b933-eb11-a813-000d3a8e7ded"
+                },
+                {
+                    "@odata.etag": "W/\"17861017\"",
+                    "name": "(Deprecated) Marketing Realtime Feature Configuration Reader",
+                    "roleid": "1cbf96a1-b933-eb11-a813-000d3a8e7ded"
+                },
+                {
+                    "@odata.etag": "W/\"18458411\"",
+                    "name": "(Deprecated) Marketing Realtime Feature Configuration Services User",
+                    "roleid": "5d24f5ab-b933-eb11-a813-000d3a8e7ded"
+                },
+                {
+                    "@odata.etag": "W/\"32250904\"",
+                    "name": "Omnichannel API access",
+                    "roleid": "08593e02-ca6e-ec11-8943-000d3a9d73b9"
+                },
+                {
+                    "@odata.etag": "W/\"96228609\"",
+                    "name": "Approvals Administrator",
+                    "roleid": "854af338-f3c5-e711-8122-000d3aa01c52"
+                },
+                {
+                    "@odata.etag": "W/\"102465175\"",
+                    "name": "Omnichannel agent",
+                    "roleid": "c30bdbfe-7553-e811-8147-000d3aa39708"
+                },
+                {
+                    "@odata.etag": "W/\"102465395\"",
+                    "name": "Omnichannel supervisor",
+                    "roleid": "e4435009-7653-e811-8147-000d3aa39708"
+                },
+                {
+                    "@odata.etag": "W/\"1985162\"",
+                    "name": "Sync Skills",
+                    "roleid": "cab938ec-7717-eb11-a81b-000d3ac38fe6"
+                },
+                {
+                    "@odata.etag": "W/\"1985164\"",
+                    "name": "Bot Contributor",
+                    "roleid": "2fe4d72e-e538-ea11-a81c-000d3ac3e6d8"
+                },
+                {
+                    "@odata.etag": "W/\"1985165\"",
+                    "name": "Bot Transcript Viewer",
+                    "roleid": "20902168-ee38-ea11-a81c-000d3ac3e6d8"
+                },
+                {
+                    "@odata.etag": "W/\"18471583\"",
+                    "name": "(Deprecated) Metadata Store Updater Service Role",
+                    "roleid": "4ad10052-b0c3-eb11-b1b7-000d3af64e96"
+                },
+                {
+                    "@odata.etag": "W/\"68700163\"",
+                    "name": "Office Collaborator",
+                    "roleid": "e8fb3146-7717-ec11-b1b7-000d3af68e17"
+                },
+                {
+                    "@odata.etag": "W/\"1985167\"",
+                    "name": "Productivity tools administrator",
+                    "roleid": "6beb51c1-0eda-e911-a81c-000d3af75d63"
+                },
+                {
+                    "@odata.etag": "W/\"1985171\"",
+                    "name": "Productivity tools user",
+                    "roleid": "c49aae0a-0fda-e911-a81c-000d3af75d63"
+                },
+                {
+                    "@odata.etag": "W/\"44329003\"",
+                    "name": "Sequence Manager",
+                    "roleid": "9f447a9a-4e2d-ea11-a81c-000d3afd580d"
+                },
+                {
+                    "@odata.etag": "W/\"2926199\"",
+                    "name": "Resco MobileCRM Administrator",
+                    "roleid": "30173fd1-8866-e511-8cbe-00155d0b0a0c"
+                },
+                {
+                    "@odata.etag": "W/\"6449915\"",
+                    "name": "FIELDBOSS Sales",
+                    "roleid": "53cc70b6-faba-e511-8124-00155d140c3b"
+                },
+                {
+                    "@odata.etag": "W/\"6451089\"",
+                    "name": "FIELDBOSS Service",
+                    "roleid": "3b78c618-52c0-e511-8126-00155d140c3b"
+                },
+                {
+                    "@odata.etag": "W/\"6452240\"",
+                    "name": "FIELDBOSS Technician",
+                    "roleid": "5db01036-5dc0-e511-8126-00155d140c3b"
+                },
+                {
+                    "@odata.etag": "W/\"6448409\"",
+                    "name": "FIELDBOSS Power User",
+                    "roleid": "3ed3318a-62c0-e511-8126-00155d140c3b"
+                },
+                {
+                    "@odata.etag": "W/\"6447143\"",
+                    "name": "FIELDBOSS Finance",
+                    "roleid": "ba74cfcd-66c0-e511-8126-00155d140c3b"
+                },
+                {
+                    "@odata.etag": "W/\"87384188\"",
+                    "name": "Technical Support",
+                    "roleid": "8da21d68-558f-e711-81a4-00155d140c46"
+                },
+                {
+                    "@odata.etag": "W/\"22958919\"",
+                    "name": "FIELDBOSS Basic",
+                    "roleid": "7fea91e0-c8aa-e711-81b0-00155d140c46"
+                },
+                {
+                    "@odata.etag": "W/\"22959077\"",
+                    "name": "Relationship Insights Admin",
+                    "roleid": "016fd16e-7be7-e611-80d6-00155d204901"
+                },
+                {
+                    "@odata.etag": "W/\"4446707\"",
+                    "name": "Sales Enterprise app access",
+                    "roleid": "cad52a75-568c-e611-80d4-00155d42a122"
+                },
+                {
+                    "@odata.etag": "W/\"54604689\"",
+                    "name": "Customer service app access",
+                    "roleid": "3dac4d9e-568c-e611-80d4-00155d42a122"
+                },
+                {
+                    "@odata.etag": "W/\"74428496\"",
+                    "name": "Activity Feeds",
+                    "roleid": "cb269f84-e19d-e011-b66c-00155db528b6"
+                },
+                {
+                    "@odata.etag": "W/\"1985181\"",
+                    "name": "IoT - Administrator",
+                    "roleid": "5e4a9faa-b260-e611-8106-00155db8820b"
+                },
+                {
+                    "@odata.etag": "W/\"87019897\"",
+                    "name": "mscrm-addons general security role",
+                    "roleid": "eb217439-eabf-df11-bd9d-00155dc80c12"
+                },
+                {
+                    "@odata.etag": "W/\"87022601\"",
+                    "name": "DocumentsCorePack Security Role",
+                    "roleid": "e61b1618-2c0c-e011-b442-00155dc80c24"
+                },
+                {
+                    "@odata.etag": "W/\"87026048\"",
+                    "name": "MSCRM-ADDONS.com AutoMerge",
+                    "roleid": "46ec10d9-00f9-e211-84b9-00155dc8ae0c"
+                },
+                {
+                    "@odata.etag": "W/\"87381477\"",
+                    "name": "FIELDBOSS 6.0 Automation",
+                    "roleid": "930a913c-3a99-ee11-be37-00224808d55e"
+                },
+                {
+                    "@odata.etag": "W/\"87491775\"",
+                    "name": "FIELDBOSS - Power Automate Addons",
+                    "roleid": "512d63ca-aac9-ed11-b597-00224809c9fc"
+                },
+                {
+                    "@odata.etag": "W/\"88579163\"",
+                    "name": "Email engagement app user role",
+                    "roleid": "9b18e47d-a666-ef11-a670-0022480b93b6"
+                },
+                {
+                    "@odata.etag": "W/\"101595156\"",
+                    "name": "FIELDBOSS 6.0 Base",
+                    "roleid": "b5ebb0af-a75f-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"101598009\"",
+                    "name": "FIELDBOSS 6.0 Standard",
+                    "roleid": "cb14960d-a95f-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382608\"",
+                    "name": "FIELDBOSS 6.0 Power User",
+                    "roleid": "75c2f929-b05f-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382359\"",
+                    "name": "FIELDBOSS 6.0 Data Management",
+                    "roleid": "08e06dba-a160-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382901\"",
+                    "name": "FIELDBOSS 6.0 Product Management",
+                    "roleid": "6c77b8de-a160-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382142\"",
+                    "name": "FIELDBOSS 6.0 Billing",
+                    "roleid": "4656ddce-a660-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"101597542\"",
+                    "name": "FIELDBOSS 6.0 Contract Management",
+                    "roleid": "eadd5fe6-a960-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382235\"",
+                    "name": "FIELDBOSS 6.0 Code Management",
+                    "roleid": "4a0f6210-ab60-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382946\"",
+                    "name": "FIELDBOSS 6.0 Project Management",
+                    "roleid": "6f36e159-ac60-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"101597741\"",
+                    "name": "FIELDBOSS 6.0 Dispatch",
+                    "roleid": "9778482e-ad60-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87383565\"",
+                    "name": "FIELDBOSS 6.0 Technician",
+                    "roleid": "3c8f5c82-b260-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87383042\"",
+                    "name": "FIELDBOSS 6.0 Sales",
+                    "roleid": "b17b446c-3761-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382539\"",
+                    "name": "FIELDBOSS 6.0 Payroll",
+                    "roleid": "49741f05-3b61-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87382999\"",
+                    "name": "FIELDBOSS 6.0 Purchasing",
+                    "roleid": "200f5e59-4161-ed11-9562-002248298159"
+                },
+                {
+                    "@odata.etag": "W/\"87383157\"",
+                    "name": "FIELDBOSS 6.0 Standard (Read Only)",
+                    "roleid": "ca368730-4795-ed11-aad1-0022482985c2"
+                },
+                {
+                    "@odata.etag": "W/\"13114864\"",
+                    "name": "Swarm collaborator",
+                    "roleid": "d334759c-a7fc-ec11-82e6-0022482aea7b"
+                },
+                {
+                    "@odata.etag": "W/\"58203810\"",
+                    "name": "Sustainability BusinessUnit - full access Role",
+                    "roleid": "ee0bc8b2-4bfe-ec11-82e5-0022482d500e"
+                },
+                {
+                    "@odata.etag": "W/\"58203678\"",
+                    "name": "Sustainability all - full access Role",
+                    "roleid": "96aa4895-5ac2-ec11-a7b6-00224830446f"
+                },
+                {
+                    "@odata.etag": "W/\"58203744\"",
+                    "name": "Sustainability all - ingest - full access Role",
+                    "roleid": "72322043-f211-ed11-b83e-00224832b6bb"
+                },
+                {
+                    "@odata.etag": "W/\"2652683\"",
+                    "name": "Synapse Link Service Access",
+                    "roleid": "eaeff5e8-8e5b-ec11-b1b6-0022487b9f36"
+                },
+                {
+                    "@odata.etag": "W/\"75806365\"",
+                    "name": "Knowledge Manager",
+                    "roleid": "e387808a-cff5-4086-88f2-0548639115c9"
+                },
+                {
+                    "@odata.etag": "W/\"100039802\"",
+                    "name": "Customer Service Scheduler",
+                    "roleid": "0df07e88-3880-4109-bfa5-06e97c80eb46"
+                },
+                {
+                    "@odata.etag": "W/\"1985185\"",
+                    "name": "IoT - Endpoint User",
+                    "roleid": "05f9a03f-5534-4b26-9bba-0726d33c6351"
+                },
+                {
+                    "@odata.etag": "W/\"81155184\"",
+                    "name": "CCaaSCTQDVWarmpathRole",
+                    "roleid": "f1861e46-90f2-40f2-9eaf-08b85bc96362"
+                },
+                {
+                    "@odata.etag": "W/\"103575615\"",
+                    "name": "Flow-RP Role",
+                    "roleid": "f75f4034-068a-463c-ba85-0ae80ad5aecd"
+                },
+                {
+                    "@odata.etag": "W/\"93286261\"",
+                    "name": "Power Policy App User Role",
+                    "roleid": "e9a54b07-f763-45a1-88e7-0b67bbe18cf2"
+                },
+                {
+                    "@odata.etag": "W/\"103427168\"",
+                    "name": "AISalesperson",
+                    "roleid": "12abf4cd-20a9-477c-955d-0c940b3884b9"
+                },
+                {
+                    "@odata.etag": "W/\"5169410\"",
+                    "name": "Global Active Metrics Monitoring Alerting Custom Role",
+                    "roleid": "60b66ae1-fd75-44ca-b494-10169bb07998"
+                },
+                {
+                    "@odata.etag": "W/\"100034426\"",
+                    "name": "Sales Lead Research App User Role",
+                    "roleid": "ba60eb02-6cbe-437c-a196-1151a8bd07df"
+                },
+                {
+                    "@odata.etag": "W/\"62005105\"",
+                    "name": "CCA Analytics App",
+                    "roleid": "09686f40-772a-42d8-98ca-199483b1b275"
+                },
+                {
+                    "@odata.etag": "W/\"12276842\"",
+                    "name": "Desktop Flows Machine User Can Share",
+                    "roleid": "ee18dcf2-6f83-4cd7-aa5c-1d8a88947d51"
+                },
+                {
+                    "@odata.etag": "W/\"101296183\"",
+                    "name": "Sales Manager",
+                    "roleid": "0c9826e4-ce24-4f29-9a11-1e80ed3105fa"
+                },
+                {
+                    "@odata.etag": "W/\"90129541\"",
+                    "name": "RPE Role",
+                    "roleid": "6e33f75d-802e-4d79-b9e7-1fcdd2b3122e"
+                },
+                {
+                    "@odata.etag": "W/\"14179906\"",
+                    "name": "Sync Permissions",
+                    "roleid": "e94f2257-92be-48b3-bc66-2279e0e68675"
+                },
+                {
+                    "@odata.etag": "W/\"18470391\"",
+                    "name": "Cxp Dataverse Datasource Services User",
+                    "roleid": "060a3f14-a531-4214-a30f-22ef4c5838ce"
+                },
+                {
+                    "@odata.etag": "W/\"53990696\"",
+                    "name": "VA Analytics Role",
+                    "roleid": "89fbbea7-7a4f-43eb-9962-2329f1cf5cff"
+                },
+                {
+                    "@odata.etag": "W/\"30335676\"",
+                    "name": "Flow-CDS Native Connector Role",
+                    "roleid": "8be3e3ca-a304-451f-9dc1-2478d224ea0e"
+                },
+                {
+                    "@odata.etag": "W/\"23162774\"",
+                    "name": "Cards Role",
+                    "roleid": "f9e46d0f-d53e-4d5c-b06b-24948b4606ed"
+                },
+                {
+                    "@odata.etag": "W/\"103440045\"",
+                    "name": "Service Reader",
+                    "roleid": "494d392f-d3f4-42ba-af49-30c6f41e6093"
+                },
+                {
+                    "@odata.etag": "W/\"30335507\"",
+                    "name": "Data Sync Framework Role",
+                    "roleid": "b21a7144-299d-4c21-a116-30f60e9c159a"
+                },
+                {
+                    "@odata.etag": "W/\"100061849\"",
+                    "name": "Omnichannel Messaging Platform Role",
+                    "roleid": "516487a0-27ac-4219-9223-38dcc3dd82c9"
+                },
+                {
+                    "@odata.etag": "W/\"82041854\"",
+                    "name": "Desktop Flows Machine Application User",
+                    "roleid": "9f572d55-6090-493b-904a-3956bdc55343"
+                },
+                {
+                    "@odata.etag": "W/\"1985208\"",
+                    "name": "Help Page Author",
+                    "roleid": "0e72f536-3a3a-4e74-96e9-3cab5effe10c"
+                },
+                {
+                    "@odata.etag": "W/\"103573875\"",
+                    "name": "AIB Roles",
+                    "roleid": "e57bff35-58b4-4725-aee2-40fb18f4c8bd"
+                },
+                {
+                    "@odata.etag": "W/\"30335821\"",
+                    "name": "Global Discovery Service Role",
+                    "roleid": "a855e539-7253-43d3-9ee5-43ea042b7823"
+                },
+                {
+                    "@odata.etag": "W/\"102460862\"",
+                    "name": "Customer Service Representative",
+                    "roleid": "cea69dbd-2b2c-4d14-8745-4870b72d5531"
+                },
+                {
+                    "@odata.etag": "W/\"62538182\"",
+                    "name": "Insights Apps Platform Role",
+                    "roleid": "b8299fc3-f7a2-4655-a2d9-48ca2dec0346"
+                },
+                {
+                    "@odata.etag": "W/\"103440039\"",
+                    "name": "Service Writer",
+                    "roleid": "68f2d372-e1a5-4298-9a93-4b39757caf93"
+                },
+                {
+                    "@odata.etag": "W/\"101296342\"",
+                    "name": "Salesperson",
+                    "roleid": "5a0db590-f0e8-4a05-81c2-4be8cc5cada9"
+                },
+                {
+                    "@odata.etag": "W/\"58203130\"",
+                    "name": "Dataflow Maker",
+                    "roleid": "1f6c957f-9851-4dbe-ab1c-508c06faa8be"
+                },
+                {
+                    "@odata.etag": "W/\"54506244\"",
+                    "name": "Forecast AppUser",
+                    "roleid": "7bc42107-2fba-4a47-9d1d-51877a3be378"
+                },
+                {
+                    "@odata.etag": "W/\"70098837\"",
+                    "name": "Microsoft Copilot Administrator",
+                    "roleid": "947229e9-e868-45cf-a361-5635eaf35ee2"
+                },
+                {
+                    "@odata.etag": "W/\"57696957\"",
+                    "name": "Power Platform Data Analytics Role",
+                    "roleid": "57e714ae-debb-4164-9380-58b8585358a8"
+                },
+                {
+                    "@odata.etag": "W/\"54591278\"",
+                    "name": "Scheduler",
+                    "roleid": "9517bb09-1935-476c-89d2-5c73264bac7b"
+                },
+                {
+                    "@odata.etag": "W/\"1985238\"",
+                    "name": "Tour Consumer",
+                    "roleid": "30db5b2f-b1c6-4892-ba03-5e532ab8534e"
+                },
+                {
+                    "@odata.etag": "W/\"89127476\"",
+                    "name": "LCD - Retire Product",
+                    "roleid": "fff9021e-a904-ee11-8f6e-6045bd03814f"
+                },
+                {
+                    "@odata.etag": "W/\"89127402\"",
+                    "name": "LCD - Reactivate Maintenance Contract",
+                    "roleid": "1a69ddb5-2253-ee11-be6f-6045bd0388ff"
+                },
+                {
+                    "@odata.etag": "W/\"87384022\"",
+                    "name": "Power BI Reader for FIELDBOSS",
+                    "roleid": "ee73f17d-b0dd-ef11-a730-6045bd04a392"
+                },
+                {
+                    "@odata.etag": "W/\"79100600\"",
+                    "name": "Omnichannel Assignment API access",
+                    "roleid": "dad4c8cd-aab9-ee11-a568-6045bd07894c"
+                },
+                {
+                    "@odata.etag": "W/\"89127445\"",
+                    "name": "LCD - Reactivate SA",
+                    "roleid": "02dd23f8-ca21-ee11-9cbd-6045bd07e840"
+                },
+                {
+                    "@odata.etag": "W/\"89127188\"",
+                    "name": "LCD - Add Vendor",
+                    "roleid": "ad2bfec9-a471-ed11-9561-6045bd080417"
+                },
+                {
+                    "@odata.etag": "W/\"96922148\"",
+                    "name": "BusinessApplicationPlatformRole",
+                    "roleid": "02123b67-66ae-4a69-8cdc-6473b94ad1a9"
+                },
+                {
+                    "@odata.etag": "W/\"103574712\"",
+                    "name": "Desktop Flows Runtime Application User",
+                    "roleid": "ee2c8e11-6d57-4c5d-9f84-659c0db132bb"
+                },
+                {
+                    "@odata.etag": "W/\"52626105\"",
+                    "name": "Project Background Services App Role",
+                    "roleid": "209a44f9-636e-40bb-8cb0-67a34459f39a"
+                },
+                {
+                    "@odata.etag": "W/\"50249018\"",
+                    "name": "Copilot for Service User",
+                    "roleid": "6cdd8165-d5a4-4d98-9be4-680418ea600a"
+                },
+                {
+                    "@odata.etag": "W/\"6824946\"",
+                    "name": "Power BI Embedded App Access",
+                    "roleid": "8278be3d-dd12-4187-aac6-69a0543ebd85"
+                },
+                {
+                    "@odata.etag": "W/\"68702809\"",
+                    "name": "App Opener",
+                    "roleid": "979144c2-989b-41a5-a146-6b3ea4130e8c"
+                },
+                {
+                    "@odata.etag": "W/\"58690267\"",
+                    "name": "Non-Relational Data App Access",
+                    "roleid": "6543ef96-37ab-4add-8c31-6dcd7cfa12ab"
+                },
+                {
+                    "@odata.etag": "W/\"58203467\"",
+                    "name": "Fabric AI Skill Role",
+                    "roleid": "d6e926ad-4afc-42fb-97f1-6e50c2ef174e"
+                },
+                {
+                    "@odata.etag": "W/\"76724818\"",
+                    "name": "Purview Label Role",
+                    "roleid": "df3185a3-3141-4361-fb29-6eaa33dd0169"
+                },
+                {
+                    "@odata.etag": "W/\"99025045\"",
+                    "name": "SuggestedActionS2SRole",
+                    "roleid": "a543aafd-bd67-463d-9ef6-721bb8e471b1"
+                },
+                {
+                    "@odata.etag": "W/\"39321915\"",
+                    "name": "Async ingestion",
+                    "roleid": "ab8b8c58-1f50-4037-8b26-7523d6145cc3"
+                },
+                {
+                    "@odata.etag": "W/\"27740080\"",
+                    "name": "Teams Chat Sync App Access",
+                    "roleid": "fe46802a-88ae-4c6d-b452-7a024d8c294e"
+                },
+                {
+                    "@odata.etag": "W/\"68126334\"",
+                    "name": "Sales Copilot Administrator",
+                    "roleid": "ebbb3fcb-fcd7-4bf8-9a48-7b5a9878e79e"
+                },
+                {
+                    "@odata.etag": "W/\"30336189\"",
+                    "name": "SupportUserCustomAPI Role",
+                    "roleid": "4a434894-a4a4-48bf-b939-7b6327529e2e"
+                },
+                {
+                    "@odata.etag": "W/\"73161334\"",
+                    "name": "Marketing Professional",
+                    "roleid": "a37eb426-e302-417b-a404-7d8d7966006f"
+                },
+                {
+                    "@odata.etag": "W/\"102460530\"",
+                    "name": "CSR Manager",
+                    "roleid": "2e419857-4a3c-4d50-920e-7dc8885768dd"
+                },
+                {
+                    "@odata.etag": "W/\"24574810\"",
+                    "name": "Delegated Mailbox Approver",
+                    "roleid": "d19d7df9-96e3-440a-ada1-7f469d2a00d1"
+                },
+                {
+                    "@odata.etag": "W/\"73749791\"",
+                    "name": "Sales system access extension",
+                    "roleid": "f6f7455f-bcea-44dc-abbd-7fd51b1cc880"
+                },
+                {
+                    "@odata.etag": "W/\"73932951\"",
+                    "name": "Bulk Archival Role",
+                    "roleid": "8a2f35d9-e447-4285-974c-81382317ca21"
+                },
+                {
+                    "@odata.etag": "W/\"22959100\"",
+                    "name": "Sales Team Member",
+                    "roleid": "7e13fe7f-ea02-4a4e-a523-89ed9361961d"
+                },
+                {
+                    "@odata.etag": "W/\"30335336\"",
+                    "name": "App Deployment Orchestration Role",
+                    "roleid": "1bb44f6d-15a5-48aa-a2f2-8d2cb0095d2d"
+                },
+                {
+                    "@odata.etag": "W/\"30336177\"",
+                    "name": "Power Platform Dataflows Service Role",
+                    "roleid": "f2550a3a-f9c6-4409-bf77-8d4ceadb27ab"
+                },
+                {
+                    "@odata.etag": "W/\"100039019\"",
+                    "name": "Customer Service Schedule Administrator",
+                    "roleid": "245b20ea-dd8d-464d-ba3a-8ed3ea015198"
+                },
+                {
+                    "@odata.etag": "W/\"27636619\"",
+                    "name": "Power BI workspace contributor",
+                    "roleid": "065a0f7a-7805-4e51-abf7-8f13df4688a8"
+                },
+                {
+                    "@odata.etag": "W/\"101446026\"",
+                    "name": "ContextualAIS2SRole",
+                    "roleid": "4f9dbfce-f797-40d8-a8ac-902e441e371b"
+                },
+                {
+                    "@odata.etag": "W/\"101415541\"",
+                    "name": "Sales Research Manager Reader",
+                    "roleid": "4ca70f2e-5f10-4ed1-bbbc-90f9bbe29b6b"
+                },
+                {
+                    "@odata.etag": "W/\"84468765\"",
+                    "name": "Report Service Role",
+                    "roleid": "c8f8c510-2421-4d63-965b-91a7e722d6a0"
+                },
+                {
+                    "@odata.etag": "W/\"65746428\"",
+                    "name": "Sales Conversation Intelligence Data Owner",
+                    "roleid": "4a40ec4b-0fdb-4caa-bb9d-925ca43c0fa4"
+                },
+                {
+                    "@odata.etag": "W/\"1985259\"",
+                    "name": "FileStoreService App Access",
+                    "roleid": "d110d819-9b72-430f-894a-94dc87e04519"
+                },
+                {
+                    "@odata.etag": "W/\"1985261\"",
+                    "name": "Help Page Consumer",
+                    "roleid": "f3d2098f-9eb0-45b3-9c7d-96526af614c4"
+                },
+                {
+                    "@odata.etag": "W/\"30335643\"",
+                    "name": "EAC Reader App Access",
+                    "roleid": "7be5a395-6b58-4f8c-908f-97dc8810fc50"
+                },
+                {
+                    "@odata.etag": "W/\"22546142\"",
+                    "name": "Sales Who Knows Whom Search Admin",
+                    "roleid": "79b9f3b0-c8c2-4c1e-9d4c-97f0c38d1401"
+                },
+                {
+                    "@odata.etag": "W/\"20031785\"",
+                    "name": "Channel Access",
+                    "roleid": "a2cccf01-f964-449c-a827-9b66e03f7fc8"
+                },
+                {
+                    "@odata.etag": "W/\"54589468\"",
+                    "name": "Schedule Manager",
+                    "roleid": "c660c864-fb8a-4b3b-b72e-9ef156a57e73"
+                },
+                {
+                    "@odata.etag": "W/\"73161287\"",
+                    "name": "Marketing Manager",
+                    "roleid": "900e5518-9a55-4965-9e25-a0ad152e93c5"
+                },
+                {
+                    "@odata.etag": "W/\"35868660\"",
+                    "name": "Power Apps Checker Service Role",
+                    "roleid": "d6b2bb0d-8b41-41ba-86ee-a0c6e5954b30"
+                },
+                {
+                    "@odata.etag": "W/\"17545328\"",
+                    "name": "Desktop Flows Module Developer",
+                    "roleid": "ee7bc749-3dd6-45ac-b95d-a3031463380b"
+                },
+                {
+                    "@odata.etag": "W/\"85143766\"",
+                    "name": "Dataverse as a Cluster App Role",
+                    "roleid": "5225adeb-859b-42f3-8289-a399e47512d5"
+                },
+                {
+                    "@odata.etag": "W/\"27636696\"",
+                    "name": "Power BI workspace viewer",
+                    "roleid": "a02e0e38-20c1-4046-becb-a5a48190fd6b"
+                },
+                {
+                    "@odata.etag": "W/\"1985275\"",
+                    "name": "Tour Author",
+                    "roleid": "2d8b17d9-643c-40b1-9f7d-a6ba95063906"
+                },
+                {
+                    "@odata.etag": "W/\"99983583\"",
+                    "name": "Dataverse Search Role",
+                    "roleid": "a0a59a4a-b5a8-4e6f-a094-a866573c17d4"
+                },
+                {
+                    "@odata.etag": "W/\"40734476\"",
+                    "name": "Shared Sms Channels Role",
+                    "roleid": "ff99ba3d-063d-428e-bc39-aa63a13b96e7"
+                },
+                {
+                    "@odata.etag": "W/\"62538136\"",
+                    "name": "Federated Knowledge Role",
+                    "roleid": "ffadce64-3542-4bf1-a83a-ac9941104680"
+                },
+                {
+                    "@odata.etag": "W/\"65570013\"",
+                    "name": "Portal Application User",
+                    "roleid": "a75a6d67-1730-4298-8fc7-af7e93064fa1"
+                },
+                {
+                    "@odata.etag": "W/\"30335868\"",
+                    "name": "Omnichannel CDS Flush Role",
+                    "roleid": "36491c22-df5c-4155-927c-b1d8d2848e3b"
+                },
+                {
+                    "@odata.etag": "W/\"61308089\"",
+                    "name": "Power Automate AI Flows Application User",
+                    "roleid": "84012ef2-00bd-412e-8654-b1e3a90feafc"
+                },
+                {
+                    "@odata.etag": "W/\"51846082\"",
+                    "name": "Sales Sequence Stats Service User",
+                    "roleid": "afd66a78-57d5-4bad-a60d-b226b1a8b5d3"
+                },
+                {
+                    "@odata.etag": "W/\"49616170\"",
+                    "name": "Sales Sequence Stats Reporting Service User",
+                    "roleid": "9094f3e2-40e1-491f-b8d9-b621a38f60ef"
+                },
+                {
+                    "@odata.etag": "W/\"55123120\"",
+                    "name": "DataLakeFolderEntityContributor",
+                    "roleid": "a0537877-879d-4b70-a391-bb07b94fbba2"
+                },
+                {
+                    "@odata.etag": "W/\"103443036\"",
+                    "name": "Sales Work Assignment API Access",
+                    "roleid": "255ee185-7158-41df-891f-bc3ef9b60365"
+                },
+                {
+                    "@odata.etag": "W/\"50180219\"",
+                    "name": "Deflection Service Role",
+                    "roleid": "c95980b3-97dc-4762-a037-c15fe02dae8c"
+                },
+                {
+                    "@odata.etag": "W/\"100546714\"",
+                    "name": "Activity Viewer",
+                    "roleid": "2a444b11-ab50-42f3-9896-c4cd99cb705f"
+                },
+                {
+                    "@odata.etag": "W/\"12783132\"",
+                    "name": "DataProcessingConfigTableAppAccess",
+                    "roleid": "896a28e5-678d-4fa8-ad59-c606d1aa98ce"
+                },
+                {
+                    "@odata.etag": "W/\"86967929\"",
+                    "name": "Desktop Flows Machine Owner",
+                    "roleid": "313995f9-4a4a-4d4a-afd1-c892da78e13e"
+                },
+                {
+                    "@odata.etag": "W/\"22959068\"",
+                    "name": "SalesInsights AutoCapture Admin",
+                    "roleid": "5d667671-6492-4651-a297-cb1a9981e159"
+                },
+                {
+                    "@odata.etag": "W/\"75799928\"",
+                    "name": "IntegratedSearchApp",
+                    "roleid": "bd33526c-3668-4f81-9045-cb70c6156dc6"
+                },
+                {
+                    "@odata.etag": "W/\"81155160\"",
+                    "name": "CCaaSCTQDVDiagnosticsRole",
+                    "roleid": "bdf8a8d8-5b7d-42c9-a69e-cc3576e82d32"
+                },
+                {
+                    "@odata.etag": "W/\"73161672\"",
+                    "name": "Vice President of Marketing",
+                    "roleid": "822d591e-6e0c-4d16-ad88-ccb6cc526fca"
+                },
+                {
+                    "@odata.etag": "W/\"75143539\"",
+                    "name": "Vice President of Sales",
+                    "roleid": "403a040c-dc76-490f-8241-ce8cfd92b43a"
+                },
+                {
+                    "@odata.etag": "W/\"68126410\"",
+                    "name": "Sales Copilot User",
+                    "roleid": "50e667f9-14cf-4fc1-8c46-cff71096e9da"
+                },
+                {
+                    "@odata.etag": "W/\"66832512\"",
+                    "name": "PowerPlatformInsightsRole",
+                    "roleid": "f2e9feb0-adc5-47e5-8dc1-d0e4529befe7"
+                },
+                {
+                    "@odata.etag": "W/\"99983428\"",
+                    "name": "BizQAApp",
+                    "roleid": "88b87c37-1472-4798-ac48-d56509eb6e1d"
+                },
+                {
+                    "@odata.etag": "W/\"103440050\"",
+                    "name": "Service Deleter",
+                    "roleid": "3b305bc7-5cf5-464b-985e-d6237f6496f1"
+                },
+                {
+                    "@odata.etag": "W/\"103316656\"",
+                    "name": "Desktop Flows AI Application User",
+                    "roleid": "726d11d6-d9cf-4503-ade9-d6a4be7fa095"
+                },
+                {
+                    "@odata.etag": "W/\"48437846\"",
+                    "name": "Desktop Flows Machine User",
+                    "roleid": "169ead94-a7e8-42c5-9ae8-d81205dfee77"
+                },
+                {
+                    "@odata.etag": "W/\"65570036\"",
+                    "name": "Portal RP Service Role",
+                    "roleid": "cc181d27-3ce6-41e8-b0f4-d951496afcfd"
+                },
+                {
+                    "@odata.etag": "W/\"12307641\"",
+                    "name": "Cards Basic Role",
+                    "roleid": "bdf1780b-2867-4c3e-8957-dce785eac543"
+                },
+                {
+                    "@odata.etag": "W/\"17886918\"",
+                    "name": "Cxp Personalization Services User",
+                    "roleid": "d55cd2f7-60e8-44cd-8ba8-dd45382e9151"
+                },
+                {
+                    "@odata.etag": "W/\"50770774\"",
+                    "name": "Cxp Services User",
+                    "roleid": "532a53ec-fcc2-4a8c-a2ad-ddf1e639b0be"
+                },
+                {
+                    "@odata.etag": "W/\"62523343\"",
+                    "name": "Cxp Experimentation Services User",
+                    "roleid": "a02d65d0-5d67-4a36-b1a6-dffe75974a58"
+                },
+                {
+                    "@odata.etag": "W/\"75139287\"",
+                    "name": "CEO-Business Manager",
+                    "roleid": "b38eb591-1461-44f6-8f85-e21ed27950da"
+                },
+                {
+                    "@odata.etag": "W/\"101221778\"",
+                    "name": "Process Mining Application",
+                    "roleid": "737c8c79-7411-4eef-8f7d-e2abe7e7faec"
+                },
+                {
+                    "@odata.etag": "W/\"93766627\"",
+                    "name": "Copilot for Sales Integration User",
+                    "roleid": "15bcda22-775e-4f2c-bdf5-e7c1f39d3919"
+                },
+                {
+                    "@odata.etag": "W/\"83012452\"",
+                    "name": "D365ChannelDefinitions User",
+                    "roleid": "e3b0a89e-42fb-4d1c-aca0-eafa0815a60b"
+                },
+                {
+                    "@odata.etag": "W/\"23070143\"",
+                    "name": "Project Owner",
+                    "roleid": "f9a5a958-d07f-44cd-886d-eb6343309c2a"
+                },
+                {
+                    "@odata.etag": "W/\"49271774\"",
+                    "name": "Copilot for Service Administrator",
+                    "roleid": "470a750f-d810-4ee7-a64a-ec002965c1ec"
+                },
+                {
+                    "@odata.etag": "W/\"62001627\"",
+                    "name": "Microsoft Copilot User",
+                    "roleid": "3d110294-4481-42bc-9882-ec2d526aa369"
+                },
+                {
+                    "@odata.etag": "W/\"94971279\"",
+                    "name": "PowerAppsRPRole",
+                    "roleid": "527c7b12-e5ac-4408-9f46-ecc762397544"
+                },
+                {
+                    "@odata.etag": "W/\"103442863\"",
+                    "name": "Sales Work Assignment API Extended Access",
+                    "roleid": "a567525b-10b3-473d-8665-ef33786e4d26"
+                },
+                {
+                    "@odata.etag": "W/\"65750085\"",
+                    "name": "Viva Sales",
+                    "roleid": "4ac214a3-e1f8-4574-b807-f33dda6475b3"
+                },
+                {
+                    "@odata.etag": "W/\"90177032\"",
+                    "name": "Sales system access",
+                    "roleid": "b5b6cb27-47e9-49f7-84bb-f6823fc8461c"
+                },
+                {
+                    "@odata.etag": "W/\"30335601\"",
+                    "name": "Data Sync Service Role",
+                    "roleid": "fc3e65d9-450a-4301-933b-f9bcaee20521"
+                },
+                {
+                    "@odata.etag": "W/\"1985314\"",
+                    "name": "Survey Services Administrator(Deprecated)",
+                    "roleid": "abce3b01-5697-4973-9d7d-fca48ca84445"
+                },
+                {
+                    "@odata.etag": "W/\"1985315\"",
+                    "name": "Dynamics 365 App for Outlook User",
+                    "roleid": "2407db5e-edae-4e36-9be1-fd61d4d15809"
+                },
+                {
+                    "@odata.etag": "W/\"27636542\"",
+                    "name": "Power BI workspace admin",
+                    "roleid": "53d935d6-60c8-4315-afe6-fe472cb343be"
+                },
+                {
+                    "@odata.etag": "W/\"103574457\"",
+                    "name": "AIB SML Roles",
+                    "roleid": "3f199ebd-977e-43e5-abe5-fe865a1f2904"
+                },
+                {
+                    "@odata.etag": "W/\"94469736\"",
+                    "name": "Process Mining User",
+                    "roleid": "474523e6-dff7-46f1-9072-ff30802d3eb3"
+                }
+            ]
+        }
+      '''
+    }
+  }
+}

@@ -1,0 +1,52 @@
+meta {
+  name: UpdateFieldOptionsMultiSelect
+  type: http
+  seq: 8
+}
+
+patch {
+  url: https://api.airtable.com/v0/meta/bases/appwjpkjp3PaVhg3R/tables/tblPYIUFGqIfthxmb/fields/fld9zG1LOcJOXMz68
+  body: json
+  auth: bearer
+}
+
+headers {
+  ~Authorization: Bearer patcVSNdLbqcVGCk2
+}
+
+auth:bearer {
+  token: patXNuyUovTVrhOYj.42666fe39361be4e4bffa3b17959ef54a4a27bc857d245292037212bbcfb1ed0
+}
+
+body:json {
+  {
+    "type": "multiselect",
+    "options": [
+      "POWER_BI_PRO",
+      "DYN365_BUSCENTRAL_ESSENTIAL",
+      "SPZA_IW",
+      "DYN365_TEAM_MEMBERS",
+      "WINDOWS_STORE",
+      "ENTERPRISEPACK",
+      "FLOW_FREE",
+      "SHAREPOINTSTORAGE",
+      "DYN365_ENTERPRISE_P1_IW",
+      "DYN365_BUSCENTRAL_ESSENTIAL_ISVEMB",
+      "O365_BUSINESS_PREMIUM",
+      "POWER_BI_STANDARD",
+      "INTUNE_A",
+      "Power_Pages_vTrial_for_Makers",
+      "D365_CUSTOMER_SERVICE_ENT_ATTACH",
+      "O365_BUSINESS_ESSENTIALS",
+      "PROJECTPROFESSIONAL",
+      "DYN365_ENTERPRISE_SALES",
+      "RIGHTSMANAGEMENT_ADHOC",
+      "Microsoft_Teams_Audio_Conferencing_select_dial_out",
+      "POWERAPPS_DEV"
+    ]
+  }
+}
+
+settings {
+  encodeUrl: true
+}

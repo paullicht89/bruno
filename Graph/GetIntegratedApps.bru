@@ -1,0 +1,19 @@
+meta {
+  name: GetIntegratedApps
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/servicePrincipals
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,24 @@
+meta {
+  name: searchForSet
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://rebrickable.com/api/v3/users/{{userToken}}/sets/?search=10274
+  body: none
+  auth: inherit
+}
+
+params:query {
+  search: 10274
+}
+
+headers {
+  Accept: application/json
+  Authorization: key ea5bb5dc9b769b30ca9c2202dc657a3e
+}
+
+settings {
+  encodeUrl: true
+}

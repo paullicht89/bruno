@@ -1,0 +1,23 @@
+meta {
+  name: Get All Users GroupID
+  type: http
+  seq: 8
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/groups?$filter=(securityEnabled eq true) or (groupTypes/any(g: g eq 'Unified'))
+  body: none
+  auth: bearer
+}
+
+params:query {
+  $filter: (securityEnabled eq true) or (groupTypes/any(g: g eq 'Unified'))
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

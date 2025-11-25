@@ -1,0 +1,27 @@
+meta {
+  name: Get Custom Fields
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.connecteam.com/users/v1/custom-fields?limit=500&offset=0&order=asc
+  body: none
+  auth: inherit
+}
+
+params:query {
+  limit: 500
+  offset: 0
+  order: asc
+}
+
+headers {
+  X-API-KEY: 1ad9a5bf-9125-47e5-88f5-74a3cb6eff8c
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}

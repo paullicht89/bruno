@@ -1,0 +1,19 @@
+meta {
+  name: GetFoldersInDrive
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/drives/b!BCSko6rhfU270CmJUti9Yr_NzRHRQEJMgeh5iaNHs6MG5i3CdZsLTIne8cC_rfpd/root/children
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,27 @@
+meta {
+  name: GetBusinessUnitID
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/businessunits?$select=businessunitid,name
+  body: none
+  auth: bearer
+}
+
+params:query {
+  $select: businessunitid,name
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{dv_token}}
+}
+
+settings {
+  encodeUrl: true
+}

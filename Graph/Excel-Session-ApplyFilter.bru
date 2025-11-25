@@ -1,0 +1,19 @@
+meta {
+  name: Excel-Session-ApplyFilter
+  type: http
+  seq: 24
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites/cac23657-c591-41de-9007-482bf6c73a2b/drives/b!VzbCypHF3kGQB0gr9sc6K1uptbxn11RGgdl6T4zmt12zxka47sN-S7O5eHvyAby6/items/01IHXGGJJXNODCPQBRINFIIO3A3K7YPYZW/workbook/worksheets('CurrentMonth')/tables('currentMo')/columns(id='9')/filter/apply
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

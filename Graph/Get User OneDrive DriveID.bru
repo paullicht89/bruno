@@ -1,0 +1,23 @@
+meta {
+  name: Get User OneDrive DriveID
+  type: http
+  seq: 26
+}
+
+post {
+  url: https://graph.microsoft.com/v1.0/users/andyp@lcdelevator.com/drive
+  body: none
+  auth: bearer
+}
+
+headers {
+  ContentType: application/json
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,21 @@
+meta {
+  name: GetTimeOffPolicies
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.connecteam.com/time-off/v1/policy-types
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: 1ad9a5bf-9125-47e5-88f5-74a3cb6eff8c
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}

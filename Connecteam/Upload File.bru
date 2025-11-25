@@ -1,0 +1,30 @@
+meta {
+  name: Upload File
+  type: http
+  seq: 18
+}
+
+put {
+  url: https://s3.eu-central-1.amazonaws.com/onefid.content.assets/oejpcrskpvppbkzu/users/external_api/92d076027cf0aff680bdf4d486a435d0/664d9833-14a3-477d-bc98-32de9f2dab5a_document.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA5P7SIT5CA7CPIPBY%2F20250130%2Feu-central-1%2Fs3%2Faws4_request&X-Amz-Date=20250130T193533Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=0cf8a011493dd4aae98f594628244b417490c554fd5300a4b31fe35f56b33cc7
+  body: none
+  auth: inherit
+}
+
+params:query {
+  X-Amz-Algorithm: AWS4-HMAC-SHA256
+  X-Amz-Credential: AKIA5P7SIT5CA7CPIPBY%2F20250130%2Feu-central-1%2Fs3%2Faws4_request
+  X-Amz-Date: 20250130T193533Z
+  X-Amz-Expires: 300
+  X-Amz-SignedHeaders: host
+  X-Amz-Signature: 0cf8a011493dd4aae98f594628244b417490c554fd5300a4b31fe35f56b33cc7
+}
+
+headers {
+  X-API-KEY: {{key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+}

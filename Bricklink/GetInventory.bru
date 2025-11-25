@@ -1,0 +1,20 @@
+meta {
+  name: GetInventory
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://api.bricklink.com/api/store/v1/inventories
+  body: none
+  auth: none
+}
+
+headers {
+  ~Authorization: OAuth realm=""
+  ~oauth_consumer_key: 
+}
+
+settings {
+  encodeUrl: true
+}

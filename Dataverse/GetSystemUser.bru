@@ -1,0 +1,27 @@
+meta {
+  name: GetSystemUser
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/systemusers?$filter=domainname eq 'rburai@lcdelevator.com'
+  body: none
+  auth: bearer
+}
+
+params:query {
+  $filter: domainname eq 'rburai@lcdelevator.com'
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{dv_token}}
+}
+
+settings {
+  encodeUrl: true
+}

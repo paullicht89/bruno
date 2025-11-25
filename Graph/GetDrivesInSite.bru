@@ -1,0 +1,19 @@
+meta {
+  name: GetDrivesInSite
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites/36a6a86c-a6a6-48c1-8621-070e073430dc/drives
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

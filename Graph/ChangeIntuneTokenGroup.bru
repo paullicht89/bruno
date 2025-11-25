@@ -1,0 +1,19 @@
+meta {
+  name: ChangeIntuneTokenGroup
+  type: http
+  seq: 13
+}
+
+post {
+  url: https://graph.microsoft.com/beta/deviceManagement/managedDevices/1e8a4051-1fdc-427f-900d-1bf1d6766df1/syncDevice
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}

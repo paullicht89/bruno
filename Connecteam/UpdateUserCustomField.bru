@@ -1,0 +1,35 @@
+meta {
+  name: UpdateUserCustomField
+  type: http
+  seq: 20
+}
+
+put {
+  url: https://api.connecteam.com/users/v1/users
+  body: json
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: 1ad9a5bf-9125-47e5-88f5-74a3cb6eff8c
+  accept: application/json
+  content-type: application/json
+}
+
+body:json {
+  [
+    {
+      "customFields": [
+        {
+          "customFieldId": 9781938,
+          "value": "https://lcdelevator-my.sharepoint.com/:b:/p/plicht/EVN2JZc6jeFGjiy5wLffesMBqHOzr9fgyclsGCQ_rvWFow?e=65QfMv"
+        }
+      ],
+      "userId": "5676939"
+    }
+  ]
+}
+
+settings {
+  encodeUrl: true
+}

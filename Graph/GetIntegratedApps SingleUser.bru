@@ -1,0 +1,19 @@
+meta {
+  name: GetIntegratedApps SingleUser
+  type: http
+  seq: 16
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/users/plicht@lcdelevator.com/appRoleAssignments
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+}
