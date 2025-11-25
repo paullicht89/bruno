@@ -1,0 +1,17 @@
+﻿# Bruno / VS Code / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Bruno vault (DO NOT COMMIT)
+bruno-vault.json
+
+# Environment files
+.env
+*.env
+*.env.*
+
+# Node / Python (just in case)
+node_modules/
+__pycache__/
