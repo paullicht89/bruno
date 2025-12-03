@@ -17,7 +17,7 @@ params:query {
 }
 
 headers {
-  X-API-KEY: 1ad9a5bf-9125-47e5-88f5-74a3cb6eff8c
+  X-API-KEY: {{api_key}}
   content-type: application/json
   accept: application/json
 }
@@ -74,4 +74,5 @@ script:post-response {
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

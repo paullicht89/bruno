@@ -20,11 +20,12 @@ params:query {
 }
 
 headers {
-  X-API-KEY: {{key}}
+  X-API-KEY: {{api_key}}
   content-type: application/json
   accept: application/json
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

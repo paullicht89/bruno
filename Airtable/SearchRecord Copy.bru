@@ -7,21 +7,14 @@ meta {
 get {
   url: https://api.airtable.com/v0/appwjpkjp3PaVhg3R/tbl2ivpO43acELK8L?filterByFormula=OR({connecteamID}='5676939',{airtableID}='recs69LvXdvXGIjG2')
   body: none
-  auth: bearer
+  auth: inherit
 }
 
 params:query {
   filterByFormula: OR({connecteamID}='5676939',{airtableID}='recs69LvXdvXGIjG2')
 }
 
-headers {
-  ~Authorization: Bearer patcVSNdLbqcVGCk2
-}
-
-auth:bearer {
-  token: patXNuyUovTVrhOYj.1cee67fe530930a6401c021abc763055c3c1bd68cfdeeb0be0092f4adf7a615d
-}
-
 settings {
   encodeUrl: true
+  timeout: 0
 }

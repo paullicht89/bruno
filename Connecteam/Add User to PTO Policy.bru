@@ -1,0 +1,20 @@
+meta {
+  name: Add User to PTO Policy
+  type: http
+  seq: 21
+}
+
+put {
+  url: https://api.connecteam.com/time-off/v1/time-off-policies/691e1d8aad215cffbf1f66b2/assignments
+  body: json
+  auth: inherit
+}
+
+body:json {
+  { "userId": 5676939 }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

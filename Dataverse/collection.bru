@@ -3,15 +3,20 @@ meta {
 }
 
 auth {
-  mode: none
+  mode: oauth2
 }
 
-vars:pre-request {
-  dv_tennantId: 
-  dv_clientSecret: 
-  dv_clientId: 
-  dv_baseUrl: 
-  dv_token: 
-  dv_pass: 
-  dv_busUnit: c9e85d8b-8fa0-ec11-b400-000d3a58d68e
+auth:oauth2 {
+  grant_type: client_credentials
+  access_token_url: https://login.microsoftonline.com/{{dv_tenantId}}/oauth2/v2.0/token
+  refresh_token_url: 
+  client_id: {{dv_clientId}}
+  client_secret: {{dv_clientSecret}}
+  scope: {{dv_baseUrl}}/.default
+  credentials_placement: body
+  credentials_id: credentials
+  token_placement: header
+  token_header_prefix: Bearer
+  auto_fetch_token: true
+  auto_refresh_token: false
 }

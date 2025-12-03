@@ -7,13 +7,10 @@ meta {
 get {
   url: https://graph.microsoft.com/v1.0/sites
   body: none
-  auth: bearer
-}
-
-auth:bearer {
-  token: {{msTokenGraph}}
+  auth: inherit
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

@@ -2,10 +2,20 @@ meta {
   name: Connecteam
 }
 
-auth {
-  mode: none
+headers {
+  content-type: application/json
+  accept: application/json
 }
 
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: X-API-KEY
+  value: {{api_key}}
+  placement: header
+}
 vars:pre-request {
   key: 
 }

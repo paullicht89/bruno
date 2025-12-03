@@ -21,8 +21,8 @@ headers {
 }
 
 body:form-urlencoded {
-  username: metalheadfromny
-  password: !007185prL
+  username: {{rebrick_user}}
+  password: {{rebrick_pass}}
 }
 
 script:post-response {
@@ -42,4 +42,5 @@ script:post-response {
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

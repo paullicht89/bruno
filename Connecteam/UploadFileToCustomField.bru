@@ -11,7 +11,7 @@ put {
 }
 
 headers {
-  X-API-KEY: 1ad9a5bf-9125-47e5-88f5-74a3cb6eff8c
+  X-API-KEY: {{api_key}}
   accept: application/json
   content-type: application/json
 }
@@ -32,4 +32,5 @@ body:json {
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

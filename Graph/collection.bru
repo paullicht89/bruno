@@ -3,40 +3,20 @@ meta {
 }
 
 auth {
-  mode: none
+  mode: oauth2
 }
 
-vars:pre-request {
-  msTokenGraph: 
-  drive_eeSafetyDocs: 
-  drive_HRDocs: 
-  folder_ActiveEE: 
-  folder_ActiveSub: 
-  folder_401kEE: 
-  folder_ActiveEESafety: 
-  folder_SubSafety: 
-  folder_InactiveEE: 
-  folder_InactiveSub: 
-  folder_InactiveSafetyEE: 
-  site_HR: 
-  site_Safety: 
-  site_Modcon: 
-  site_FieldbossProd: 
-  folder_EEDocs: 
-  site_timesheetHRReports: 
-  drives_timesheetsDrive: 
-  folder_Connecteam: 
-  folder_FBTimeCards: 
-  folder_ProcessedTimeEntries: 
-  folder_RawTimeExports: 
-  folder_CombinedTimeExports: 
-  item_2025TimeExports: 
-  site_accounting: 
-  drive_accountingDocs: 
-  folder_acctFieldbossImports: 
-  folder_acctInspBillingExp: 
-  site_svcpmrpr: 
-  drives_svcrprpmDocs: 
-  site_it: 
-  drive_internalApps: b!QOMuMvIzKkuDXjm_9G09GmOAvhJa7PpEmQLGpx0TjTV99zLPIjSVRoToa82Li5EZ
+auth:oauth2 {
+  grant_type: client_credentials
+  access_token_url: https://login.microsoftonline.com/{{tenant_id}}/oauth2/v2.0/token
+  refresh_token_url: 
+  client_id: {{client_id}}
+  client_secret: {{client_secret}}
+  scope: {{scope}}
+  credentials_placement: body
+  credentials_id: credentials
+  token_placement: header
+  token_header_prefix: Bearer
+  auto_fetch_token: true
+  auto_refresh_token: false
 }

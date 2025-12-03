@@ -7,7 +7,7 @@ meta {
 post {
   url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/serviceappointments
   body: json
-  auth: bearer
+  auth: inherit
 }
 
 headers {
@@ -15,28 +15,23 @@ headers {
   Prefer: return=representation
 }
 
-auth:bearer {
-  token: {{dv_token}}
-}
-
 body:json {
   {
-    "_serviceid_value@odata.bind": "/services(3d33cfcf-dab1-ec11-9840-0022480b39ba)",
+    "serviceid_serviceappointment@odata.bind": "/services(3d33cfcf-dab1-ec11-9840-0022480b39ba)",
     "subject": "Test SA - IGNORE",
-    "fsip_buildinglocation_value@odata.bind": "/fsip_buildinglocations(cad76c25-1caa-ec11-9840-000d3a307669)",
-    "fsip_mappingaccount_value@odata.bind": "/accounts(4d139b18-45a9-ec11-9840-000d3a307669)",
+    "fsip_buildinglocation_serviceappointment@odata.bind@odata.bind": "/fsip_buildinglocations(cad76c25-1caa-ec11-9840-000d3a307669)",
+    "fsip_mappingaccount_serviceappointment@odata.bind": "/accounts(4d139b18-45a9-ec11-9840-000d3a307669)",
     "fsip_overrideinfo": false,
-    "statuscode": 4,
-    "fsip_mobilestatus": 3,
-    "new_workorder_value@odata.bind": "/salesorders(bc9aca06-5030-ed11-9db1-0022480402e8)",
-    "new_mod_value@odata.bind": "/new_projects(0da4cbb8-4f30-ed11-9db1-0022480402e8)",
+    "new_workorder_serviceappointment@odata.bind": "/salesorders(bc9aca06-5030-ed11-9db1-0022480402e8)",
+    "new_mod_serviceappointment@odata.bind": "/new_projects(0da4cbb8-4f30-ed11-9db1-0022480402e8)",
     "fsip_reasonforwork": "TEST SA IGNORE",
     "scheduledstart": "2025-06-14T16:30:00Z",
-    "scheduledend": "2025-06-14T15:30:00Z",
+    "scheduledend": "2025-06-14T17:30:00Z",
     "fsip_actualhours": 0
   }
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }
