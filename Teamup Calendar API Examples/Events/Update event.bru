@@ -1,0 +1,153 @@
+meta {
+  name: Update event
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/:calendarKeyOrId/events/:event_id?tz=Europe/London
+  body: json
+  auth: inherit
+}
+
+params:query {
+  tz: Europe/London
+}
+
+params:path {
+  calendarKeyOrId: {{calendarKeyOrId}}
+  event_id: Your event id
+}
+
+headers {
+  Accept: application/json
+  Teamup-Token: {{apiKey}}
+}
+
+body:json {
+  {
+      "id": 1665515507,
+      "start_dt": "2024-04-10T10:30:00-01:00",
+      "end_dt": "2024-04-10T12:30:00-01:00",
+      "all_day": false,
+      "subcalendar_ids": [
+              13142976,
+              13142977
+          ],
+      "title": "Project Meeting v3",
+      "location": "Conf. room 1",
+      "who": "Project Team",
+      "notes": "<h2>Agenda</h2>\n<ul>\n<li>Project status</li>\n<li>Next steps</li>\n</ul>"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Basic example of how to create a new event.
+  
+  Note: Before you can update an event you need to create and event and obtain its event identifier. The event id is used in two places. It is a path parameter and also part of the body.
+}
+
+example {
+  name: Update event
+  
+  request: {
+    url: https://api.teamup.com/:calendarKeyOrId/events/:event_id?tz=Europe/London
+    method: PUT
+    mode: json
+    params:query: {
+      tz: Europe/London
+    }
+  
+    params:path: {
+      calendarKeyOrId: Your calendar key or id
+      event_id: 1665515507
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: Your api key
+    }
+  
+    body:json: {
+      {
+          "id": 1665515507,
+          "start_dt": "2024-04-10T10:30:00-01:00",
+          "end_dt": "2024-04-10T12:30:00-01:00",
+          "all_day": false,
+          "subcalendar_ids": [
+                  13142976,
+                  13142977
+              ],
+          "title": "Project Meeting v3",
+          "location": "Conf. room 1",
+          "who": "Project Team",
+          "notes": "<h2>Agenda</h2>\n<ul>\n<li>Project status</li>\n<li>Next steps</li>\n</ul>"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Sun, 07 Apr 2024 18:31:10 GMT
+      Server: nginx
+      Vary: Accept-Encoding
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      Content-Encoding: gzip
+      X-Cache: Miss from cloudfront
+      Via: 1.1 d4ab4520827d99650a0d233539c37424.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH50-C1
+      X-Amz-Cf-Id: HShyouYbIMWeyiXDXIzKDNPdLSE7ZWlZxukOGsDTB3jA1t8vIQWvUA==
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "event": {
+                "id": "1665515507",
+                "series_id": null,
+                "remote_id": null,
+                "subcalendar_id": 13142976,
+                "subcalendar_ids": [
+                    13142976,
+                    13142977
+                ],
+                "all_day": false,
+                "rrule": "",
+                "title": "Project Meeting v3",
+                "who": "Project Team",
+                "location": "Conf. room 1",
+                "notes": "<h2>Agenda</h2>\n<ul>\n<li>Project status</li>\n<li>Next steps</li>\n</ul>",
+                "version": "4ddadb6b9010",
+                "readonly": false,
+                "tz": "Europe/London",
+                "attachments": [],
+                "start_dt": "2024-04-10T12:30:00+01:00",
+                "end_dt": "2024-04-10T14:30:00+01:00",
+                "ristart_dt": null,
+                "rsstart_dt": null,
+                "creation_dt": "2024-04-07T18:15:44+01:00",
+                "update_dt": "2024-04-07T19:28:56+01:00",
+                "delete_dt": null
+            },
+            "undo_id": "21f09f7552642fa579d1"
+        }
+      '''
+    }
+  }
+}

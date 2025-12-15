@@ -1,0 +1,16 @@
+meta {
+  name: Get Calendar Config
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.teamup.com/{{time_off_link}}/configuration
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

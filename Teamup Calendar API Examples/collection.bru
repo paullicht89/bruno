@@ -1,0 +1,80 @@
+meta {
+  name: Teamup Calendar API Examples
+}
+
+auth {
+  mode: none
+}
+
+vars:pre-request {
+  baseUrl: https://api.teamup.com
+  apiKey: Your api key
+  calendarKeyOrId: Your calendar key or id
+}
+
+docs {
+  This is a [Postman](https://www.getpostman.com/downloads/) collection of examples showing the use of the Teamup calendar API. This collection includes basic examples meant to help a new API user get started. To keep things simple, not all parameter and options are covered.
+  
+  These examples complement our reference documentation at [apidocs.teamup.com](https://apidocs.teamup.com/docs/api/f835b6c908790-teamup-com-api-overview).
+  
+  Teamup Support: [support@teamup.com](https://www.teamup.com/help/)
+  
+  # Getting Started
+  
+  ## Step 1) Fork the collection
+  
+  To get started fork the collection from [Teamup's public workspace](https://www.postman.com/teamup-calendar/workspace/teamup-calendar-api-public-workspace/api/56c05d8a-3a2d-4630-995c-ae1ec4543e29) within Postman.
+  
+  <img src="https://content.pstmn.io/f3b839d6-7255-4f03-a061-dc63df23cfa4/Z3JhZmlrLnBuZw==" alt="The%20button%20to%20start%20the%20process%20of%20forking%20a%20collection%20into%20ones%20own%20workspace" width="540" height="136">
+  
+  Enter a name for your fork and select the workspace where it will be created:
+  
+  <img src="https://raw.github.com/stripe/stripe-postman/master/screenshots/postman_fork_form.png" alt="Fork form">
+  
+  ### Step 2) Get your API key
+  
+  To run requests you'll need to supply your secret API key and set it up as a variable of your forked collection.
+  
+  1. Go to [https://teamup.com/api-keys/request](https://teamup.com/api-keys/request) and get your API key.
+  2. Open the "Variables" tab of your forked collection and assign the obtained API key to variable `apiKey`, as shown below:
+      
+  
+  <img src="https://content.pstmn.io/9ab0995c-7acd-4055-b50a-1f8ed2e753c3/aW1hZ2UucG5n" alt="Obtain%20and%20supply%20your%20API%20key." width="661" height="420">
+  
+  Note that the API key must be submitted with every request as a header with name "Teamup-Token". All examples in this collection have this header set up already and it obtains the value from collection variable `apiKey`.
+  
+  ## Step 3) Submit a test requests
+  
+  You should now be ready to make a first test request. The collection contains a test request with the name "Test API". If you sent this request and your API key is set up correctly, you will receive a status code 200 OK, as shown below.
+  
+  <img src="https://content.pstmn.io/d5225a10-1563-41a5-bc9e-e54957659f80/aW1hZ2UucG5n" alt="Submit%20a%20test%20request" width="574" height="399">
+  
+  ## Step 4) Get a test calendar
+  
+  Now you are ready to start querying a calendar. You can use your own calendar or a demo calendar from our [demo gallery](https://www.teamup.com/live-demos/).
+  
+  All api requests require a _**calendar identifier**_ or a _**secret calendar key**_ to address a calendar. It is important to understand these two terms.
+  
+  - A _**calendar identifier**_ is a string of 6 characters that uniquely addresses a calendar. It is used if you plan to authenticate calendar users by username and passwords.
+  - A _**secret calendar key**_ is string of 18 characters that can be used to access a calendar without any user login. When the secret calendar key is part of a URL it forms a _**secret URL.**_ The technical term for this is a [capability URL](https://www.w3.org/TR/capability-urls/).  
+      A calendar can have many secret URLs, each with different permissions. An example of a secret URL is this read-only URL of a demo calendar: [https://teamup.com/ksmh1v99y2u1w168qn.](https://teamup.com/ksmh1v99y2u1w168qn) In this example, the string "ksmh1v99y2u1w168qn" is the secret key.
+      
+  
+  Since secret calendar keys are easy to use and work well for API use cases, we use them here for a first test of the API. To obtain a secret calendar key for your calendar go to Settings -> Sharing of your calendar. Use the button "Create link" to create a new secret URL or use an existing URL. Extract the secret key from the URL:
+  
+  <img src="https://content.pstmn.io/2c748ccb-bc74-4538-9375-04333639c6de/aW1hZ2UucG5n" alt="A%20secret%20calendar%20key" width="310" height="88">
+  
+  Now go to the "Variables" tab of your forked collection and assign the secret calendar key to variable `calendarKeyOrId`, as shown below:
+  
+  <img src="https://content.pstmn.io/c72e8fdb-df47-4b6a-bcf0-56e6f6430c58/aW1hZ2UucG5n" width="1042" height="429">
+  
+  ## Step 5) Ready to test the API
+  
+  You are now ready to use the provided API examples to query your calendar. Currently, the collection contain basic examples of all major API operations like reading events, creating events, updating events and deleting events. Try to get started with example "Get events", which reads the events for a specified date range from your calendar.
+  
+  Note that each example has a documetation with some useful hints on its use. The example documentation can be opened in the right sidebar of Postman as shown below:
+  
+  <img src="https://content.pstmn.io/848c2a5e-8840-4a4e-a899-b11edb4de54f/aW1hZ2UucG5n" width="305" height="241">
+  
+  We plan to add more advanced examples in the future. In case you run into any issues, you can reach us at [support@teamup.com](https://www.teamup.com/help/).
+}

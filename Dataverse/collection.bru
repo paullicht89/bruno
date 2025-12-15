@@ -2,6 +2,10 @@ meta {
   name: Dataverse
 }
 
+headers {
+  Prefer: odata.include-annotations="Odata.Community.Display.V1.FormattedValue"
+}
+
 auth {
   mode: oauth2
 }

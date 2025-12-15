@@ -1,0 +1,134 @@
+meta {
+  name: Undo
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/:calendarKeyOrId/events/undo/:undoId
+  body: none
+  auth: inherit
+}
+
+params:path {
+  calendarKeyOrId: {{calendarKeyOrId}}
+  undoId: your undo id
+}
+
+headers {
+  Accept: application/json
+  Teamup-Token: {{apiKey}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  This endpoint can be used to undo a recent event change (event creation, deletion or update).
+  
+  When you create, update or delete an event, the response returns an undo identifier. To test this endpoint, first create, update or delete an event and obtain the undo id from the response. Then, add the undo in tab "Params" as a value for variable `undoId`.
+  
+  The undo id is valid for 60 minutes. Expired undo ids result in an error.
+}
+
+example {
+  name: Undo 200 Ok
+  
+  request: {
+    url: {{baseUrl}}/:calendarKeyOrId/events/undo/:undoId
+    method: PUT
+    mode: none
+    params:path: {
+      calendarKeyOrId: {{calendarKeyOrId}}
+      undoId: c155f6de8c85ae83b8d5
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Connection: keep-alive
+      Date: Mon, 08 Apr 2024 16:38:40 GMT
+      Server: nginx
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      X-Cache: Miss from cloudfront
+      Via: 1.1 d75d7156b5e1833582c3070298720664.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: NsqL7Q0MmxTrN0LYbp8PkagX1X2EJmZIzlELpRrurIdS2GxA95gSyg==
+    }
+  
+    status: {
+      code: No Content
+      text: 204
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}
+
+example {
+  name: Undo 400 Error
+  
+  request: {
+    url: {{baseUrl}}/:calendarKeyOrId/events/undo/:undoId
+    method: PUT
+    mode: none
+    params:path: {
+      calendarKeyOrId: {{calendarKeyOrId}}
+      undoId: outdated undo id
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Mon, 08 Apr 2024 16:45:42 GMT
+      Server: nginx
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Cache: Error from cloudfront
+      Via: 1.1 20e88007b6f5218ef5942bc3581c73b8.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: iPx1c7VMiyvDdIpvytZH0A4QURzGHdMjTpoD2pdNIDf-7tZpNWhtTA==
+    }
+  
+    status: {
+      code: Bad Request
+      text: 400
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "error": {
+                "id": "event_undo_expired",
+                "title": "Undo failed",
+                "message": "Sorry, undoing your change failed because undo information already expired."
+            }
+        }
+      '''
+    }
+  }
+}

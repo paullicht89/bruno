@@ -5,16 +5,20 @@ meta {
 }
 
 get {
-  url: https://api.teamup.com/kswqcgmxhi9juoie2f/events
+  url: https://api.teamup.com/{{time_off_link}}/events?subcalendarId[]={{time_off_hris_cal}}
   body: none
   auth: inherit
 }
 
+params:query {
+  subcalendarId[]: {{time_off_hris_cal}}
+}
+
 headers {
-  Teamup-Token: 72d3348778b2d03956759e9803f35e27b725f399b3e5085e51b13d03acabb8bb
   Accept: application/json, text/html
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

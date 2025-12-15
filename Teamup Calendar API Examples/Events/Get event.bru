@@ -1,0 +1,126 @@
+meta {
+  name: Get event
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/:calendarKeyOrId/events/:event_id?tz=Europe/London
+  body: none
+  auth: inherit
+}
+
+params:query {
+  tz: Europe/London
+}
+
+params:path {
+  calendarKeyOrId: {{calendarKeyOrId}}
+  event_id: Your event id
+}
+
+headers {
+  Accept: application/json
+  Teamup-Token: {{apiKey}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Get a single event with all details.
+  
+  Note: Before you can get an event you need to create an event and obtain its event identifier. The event id is a path parameter. Add it to tab "Params".
+}
+
+example {
+  name: Get event
+  
+  request: {
+    url: https://api.teamup.com/:calendarKeyOrId/events/:event_id?tz=Europe/London
+    method: GET
+    mode: none
+    params:query: {
+      tz: Europe/London
+    }
+  
+    params:path: {
+      calendarKeyOrId: Your calendar key or id
+      event_id: 1665536139
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: Your api key
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Sun, 07 Apr 2024 19:32:47 GMT
+      Server: nginx
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      Content-Encoding: gzip
+      Vary: Accept-Encoding
+      X-Cache: Miss from cloudfront
+      Via: 1.1 6678c1810851ff197cbe3fe4c41e86a6.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: ozItqt1tC5lHPxcHlRb9ffLKZM1I7pTWnq_m6DCQhKKcYbCiHVRogw==
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "event": {
+                "id": "1665536139",
+                "series_id": null,
+                "remote_id": null,
+                "subcalendar_id": 13142976,
+                "subcalendar_ids": [
+                    13142976,
+                    13142977
+                ],
+                "all_day": false,
+                "rrule": "",
+                "title": "Project Meeting",
+                "who": "Project Team",
+                "location": "Conf. room 1",
+                "notes": "<h2>Agenda</h2>\n<ul>\n<li>Project status</li>\n<li>Next steps</li>\n</ul>",
+                "version": "23a5ea31ee03",
+                "readonly": false,
+                "tz": "Europe/London",
+                "attachments": [],
+                "start_dt": "2024-04-10T12:00:00+01:00",
+                "end_dt": "2024-04-10T14:00:00+01:00",
+                "ristart_dt": null,
+                "rsstart_dt": null,
+                "creation_dt": "2024-04-07T20:17:53+01:00",
+                "update_dt": null,
+                "delete_dt": null,
+                "reminders": [],
+                "history": {
+                    "created": {
+                        "by": "Administrator",
+                        "datetime": "2024-04-07T20:17:53+01:00"
+                    },
+                    "updates": []
+                }
+            }
+        }
+      '''
+    }
+  }
+}

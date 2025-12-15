@@ -1,0 +1,146 @@
+meta {
+  name: Insert event
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/:calendarKeyOrId/events?tz=Europe/London
+  body: json
+  auth: inherit
+}
+
+params:query {
+  tz: Europe/London
+}
+
+params:path {
+  calendarKeyOrId: {{calendarKeyOrId}}
+}
+
+headers {
+  Accept: application/json
+  Teamup-Token: {{apiKey}}
+}
+
+body:json {
+  {
+      "start_dt": "2024-04-10T10:00:00-01:00",
+      "end_dt": "2024-04-10T12:00:00-01:00",
+      "all_day": false,
+      "subcalendar_ids": [
+              13142976,
+              13142977
+          ],
+      "title": "Project Meeting",
+      "location": "Conf. room 1",
+      "who": "Project Team",
+      "notes": "<h2>Agenda</h2>\n<ul>\n<li>Project status</li>\n<li>Next steps</li>\n</ul>"
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Basic example showing the creation a new event.
+}
+
+example {
+  name: Insert event
+  
+  request: {
+    url: https://api.teamup.com/:calendarKeyOrId/events?tz=Europe/London
+    method: POST
+    mode: json
+    params:query: {
+      tz: Europe/London
+    }
+  
+    params:path: {
+      calendarKeyOrId: Your calendar key or id
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: Your api key
+    }
+  
+    body:json: {
+      {
+          "start_dt": "2024-04-10T10:00:00-01:00",
+          "end_dt": "2024-04-10T12:00:00-01:00",
+          "all_day": false,
+          "subcalendar_ids": [
+                  13142976,
+                  13142977
+              ],
+          "title": "Project Meeting",
+          "location": "Conf. room 1",
+          "who": "Project Team",
+          "notes": "<h2>Agenda</h2>\n<ul>\n<li>Project status</li>\n<li>Next steps</li>\n</ul>"
+      }
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Sun, 07 Apr 2024 19:17:53 GMT
+      Server: nginx
+      Location: /ksigi8q9u8cpcqa5gy/events/1665536139
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      X-Cache: Miss from cloudfront
+      Via: 1.1 6ea1443d3dc39c2be7c23883fb0bd3e0.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: tRZvkgZUG9Wb-UeNRyQabFDafXGHOzjoeLXGPPw9x3dkT16FPTEzxA==
+    }
+  
+    status: {
+      code: Created
+      text: 201
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "event": {
+                "id": "1665536139",
+                "series_id": null,
+                "remote_id": null,
+                "subcalendar_id": 13142976,
+                "subcalendar_ids": [
+                    13142976,
+                    13142977
+                ],
+                "all_day": false,
+                "rrule": "",
+                "title": "Project Meeting",
+                "who": "Project Team",
+                "location": "Conf. room 1",
+                "notes": "<h2>Agenda</h2>\n<ul>\n<li>Project status</li>\n<li>Next steps</li>\n</ul>",
+                "version": "23a5ea31ee03",
+                "readonly": false,
+                "tz": "Europe/London",
+                "attachments": [],
+                "start_dt": "2024-04-10T12:00:00+01:00",
+                "end_dt": "2024-04-10T14:00:00+01:00",
+                "ristart_dt": null,
+                "rsstart_dt": null,
+                "creation_dt": "2024-04-07T20:17:53+01:00",
+                "update_dt": null,
+                "delete_dt": null
+            },
+            "undo_id": "dec49e24338f81f4062f"
+        }
+      '''
+    }
+  }
+}

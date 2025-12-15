@@ -1,0 +1,67 @@
+meta {
+  name: Test API
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/check-access
+  body: none
+  auth: none
+}
+
+headers {
+  Teamup-Token: {{apiKey}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Test API
+  
+  request: {
+    url: https://api.teamup.com/check-access
+    method: GET
+    mode: none
+    headers: {
+      Teamup-Token: Your api key
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Sun, 07 Apr 2024 21:35:32 GMT
+      Server: nginx
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      Content-Encoding: gzip
+      Vary: Accept-Encoding
+      X-Cache: Miss from cloudfront
+      Via: 1.1 ff571229df9f46b01b0e434bcb36f9e6.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: wvcu4iOVcb63DuGdMEW_akhWPpKlmPwHL8FrwIQBEchbj6N9DWkUxw==
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "access": "ok",
+            "authenticated_anonymously": true
+        }
+      '''
+    }
+  }
+}

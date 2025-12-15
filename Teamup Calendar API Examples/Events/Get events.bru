@@ -1,0 +1,239 @@
+meta {
+  name: Get events
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/:calendarKeyOrId/events?startDate=2024-04-01&endDate=2024-04-07&tz=America/London
+  body: none
+  auth: inherit
+}
+
+params:query {
+  startDate: 2024-04-01
+  endDate: 2024-04-07
+  tz: America/London
+}
+
+params:path {
+  calendarKeyOrId: {{calendarKeyOrId}}
+}
+
+headers {
+  Accept: application/json
+  Teamup-Token: {{apiKey}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Read events for a date range.
+}
+
+example {
+  name: Get events
+  
+  request: {
+    url: https://api.teamup.com/:calendarKeyOrId/events?startDate=2024-04-01&endDate=2024-04-07&tz=America/London
+    method: GET
+    mode: none
+    params:query: {
+      startDate: 2024-04-01
+      endDate: 2024-04-07
+      tz: America/London
+    }
+  
+    params:path: {
+      calendarKeyOrId: Your calendar key or id
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: Your api key
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Mon, 08 Apr 2024 07:32:29 GMT
+      Server: nginx
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      Content-Encoding: gzip
+      Vary: Accept-Encoding
+      X-Cache: Miss from cloudfront
+      Via: 1.1 ff571229df9f46b01b0e434bcb36f9e6.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: z50Y-g_4KOn2O4rdArG_OLFZR5opy8CXmXQzkX5rDfV0MNMlcDYxuw==
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "events": [
+                {
+                    "id": "1663905322",
+                    "series_id": null,
+                    "remote_id": null,
+                    "subcalendar_id": 13142978,
+                    "subcalendar_ids": [
+                        13142978
+                    ],
+                    "all_day": true,
+                    "rrule": "",
+                    "title": "Mark OOO",
+                    "who": "",
+                    "location": "",
+                    "notes": "",
+                    "version": "4e0b7cd2728b",
+                    "readonly": false,
+                    "tz": null,
+                    "attachments": [],
+                    "start_dt": "2024-04-01T00:00:00",
+                    "end_dt": "2024-04-01T23:59:59",
+                    "ristart_dt": null,
+                    "rsstart_dt": null,
+                    "creation_dt": "2024-04-03T17:27:17+01:00",
+                    "update_dt": null,
+                    "delete_dt": null,
+                    "custom": {
+                        "type": [
+                            "sick_leave"
+                        ]
+                    }
+                },
+                {
+                    "id": "1663905312",
+                    "series_id": null,
+                    "remote_id": null,
+                    "subcalendar_id": 13142979,
+                    "subcalendar_ids": [
+                        13142979
+                    ],
+                    "all_day": true,
+                    "rrule": "",
+                    "title": "Sandy in Berlin",
+                    "who": "",
+                    "location": "",
+                    "notes": "<p>Flight AA808 at 7:40am, return AA809 at 5:50pm</p>",
+                    "version": "ed4416433317",
+                    "readonly": false,
+                    "tz": null,
+                    "attachments": [],
+                    "start_dt": "2024-04-01T00:00:00",
+                    "end_dt": "2024-04-08T23:59:59",
+                    "ristart_dt": null,
+                    "rsstart_dt": null,
+                    "creation_dt": "2024-04-03T17:27:17+01:00",
+                    "update_dt": null,
+                    "delete_dt": null,
+                    "custom": {
+                        "type": [
+                            "business_travel"
+                        ]
+                    }
+                },
+                {
+                    "id": "1663905315-rid-1711980000",
+                    "series_id": 1663905315,
+                    "remote_id": null,
+                    "subcalendar_id": 13142980,
+                    "subcalendar_ids": [
+                        13142980
+                    ],
+                    "all_day": false,
+                    "rrule": "FREQ=WEEKLY",
+                    "title": "Weekly Team Mtg.",
+                    "who": "",
+                    "location": "Conf. Rm. 1",
+                    "notes": "",
+                    "version": "b393161fe6bf",
+                    "readonly": false,
+                    "tz": null,
+                    "attachments": [],
+                    "start_dt": "2024-04-01T15:00:00+01:00",
+                    "end_dt": "2024-04-01T16:00:00+01:00",
+                    "ristart_dt": "2024-04-01T14:00:00+00:00",
+                    "rsstart_dt": "2024-04-01T15:00:00+01:00",
+                    "creation_dt": "2024-04-03T17:27:17+01:00",
+                    "update_dt": null,
+                    "delete_dt": null
+                },
+                {
+                    "id": "1663905313",
+                    "series_id": null,
+                    "remote_id": null,
+                    "subcalendar_id": 13142976,
+                    "subcalendar_ids": [
+                        13142976
+                    ],
+                    "all_day": true,
+                    "rrule": "",
+                    "title": "Frank vacation",
+                    "who": "",
+                    "location": "",
+                    "notes": "<p>In case of emergencies I am reachable at 708 5676 456.</p>",
+                    "version": "0f9db0347304",
+                    "readonly": false,
+                    "tz": null,
+                    "attachments": [],
+                    "start_dt": "2024-04-02T00:00:00",
+                    "end_dt": "2024-04-10T23:59:59",
+                    "ristart_dt": null,
+                    "rsstart_dt": null,
+                    "creation_dt": "2024-04-03T17:27:17+01:00",
+                    "update_dt": null,
+                    "delete_dt": null,
+                    "custom": {
+                        "type": [
+                            "annual_leave_pto"
+                        ]
+                    }
+                },
+                {
+                    "id": "1663905323",
+                    "series_id": null,
+                    "remote_id": null,
+                    "subcalendar_id": 13142977,
+                    "subcalendar_ids": [
+                        13142977
+                    ],
+                    "all_day": true,
+                    "rrule": "",
+                    "title": "Home Office",
+                    "who": "",
+                    "location": "",
+                    "notes": "",
+                    "version": "746cc32c0731",
+                    "readonly": false,
+                    "tz": null,
+                    "attachments": [],
+                    "start_dt": "2024-04-02T00:00:00",
+                    "end_dt": "2024-04-03T23:59:59",
+                    "ristart_dt": null,
+                    "rsstart_dt": null,
+                    "creation_dt": "2024-04-03T17:27:18+01:00",
+                    "update_dt": null,
+                    "delete_dt": null
+                }
+            ],
+            "timestamp": 1712561549
+        }
+      '''
+    }
+  }
+}

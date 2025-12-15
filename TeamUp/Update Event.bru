@@ -1,0 +1,30 @@
+meta {
+  name: Update Event
+  type: http
+  seq: 5
+}
+
+put {
+  url: https://api.teamup.com/{{time_off_link}}/events/2004920451
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "subcalendar_ids": [{{time_off_hris_cal}}],
+    "start_dt": "2025-12-03T00:00:00-05:00",
+    "end_dt": "2025-12-03T00:00:00-05:00",
+    "all_day": true,
+    "notes": "TESTINGs",
+    "remote_id": "8563",
+    "title": "TEST API POST",
+    "signup_enabled": false,
+    "comments_enabled": false
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

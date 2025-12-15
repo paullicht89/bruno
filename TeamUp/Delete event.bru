@@ -1,0 +1,84 @@
+meta {
+  name: Delete event
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/ksmg5ncdmbe7yqxesr/events/2004920451
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Teamup-Token: {{apiKey}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  A basic example of how to delete an event.
+  
+  Note: Before you can delete an event you need to create an event and obtain its event identifier. The event id is a path parameter. Add it to tab "Params".
+}
+
+example {
+  name: Delete event
+  
+  request: {
+    url: https://api.teamup.com/:calendarKeyOrId/events/:event_id
+    method: DELETE
+    mode: none
+    params:query: {
+      ~tz: Europe/London
+    }
+  
+    params:path: {
+      calendarKeyOrId: Your calendar key or id
+      event_id: 1665515507
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: Your api key
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Sun, 07 Apr 2024 19:10:39 GMT
+      Server: nginx
+      Vary: Accept-Encoding
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      Content-Encoding: gzip
+      X-Cache: Miss from cloudfront
+      Via: 1.1 6ea1443d3dc39c2be7c23883fb0bd3e0.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: eI7TF4M4sR-vwWyUjSgyuyf0Hs4fIKhBgjVC_6ysDHumutMdhZ-rWA==
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "undo_id": "2a506b6501881a2d21e2"
+        }
+      '''
+    }
+  }
+}

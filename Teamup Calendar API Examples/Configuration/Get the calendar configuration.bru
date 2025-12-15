@@ -1,0 +1,413 @@
+meta {
+  name: Get the calendar configuration
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/:calendarKey/configuration
+  body: none
+  auth: inherit
+}
+
+params:path {
+  calendarKey: {{calendarKeyOrId}}
+}
+
+headers {
+  Accept: application/json
+  Teamup-Token: {{apiKey}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Get the calendar configuration
+  
+  request: {
+    url: https://api.teamup.com/:calendarKey/configuration
+    method: GET
+    mode: none
+    params:path: {
+      calendarKey: Your calendar key or id
+    }
+  
+    headers: {
+      Accept: application/json
+      Teamup-Token: Your api key
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Date: Sun, 07 Apr 2024 19:34:11 GMT
+      Server: nginx
+      Cache-Control: must-revalidate, no-store, private
+      X-Content-Type-Options: nosniff
+      Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+      X-Origin: us-west-2
+      Content-Encoding: gzip
+      Vary: Accept-Encoding
+      X-Cache: Miss from cloudfront
+      Via: 1.1 6678c1810851ff197cbe3fe4c41e86a6.cloudfront.net (CloudFront)
+      X-Amz-Cf-Pop: ZRH55-P1
+      X-Amz-Cf-Id: zvvJqEH2BDBQ-cEC6f3_pYuIcS2W0jHmIELnjh9Z0gNein5SwMmvkA==
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "configuration": {
+                "general_settings": {
+                    "admin_email": "support@teamup.com",
+                    "language": "en",
+                    "control_panel_default_state": "visible",
+                    "onetomany_enabled": true,
+                    "onetomany_layout": 0,
+                    "user_signup_enabled": true,
+                    "icsfeeds_enabled": true,
+                    "about": "",
+                    "about_enabled": true,
+                    "about_title": "About",
+                    "event_sharing_enabled": true,
+                    "enabled_event_sharing_services": {
+                        "page": true,
+                        "add-to-calendar": true,
+                        "facebook": true,
+                        "twitter": true,
+                        "linkedin": true,
+                        "whatsapp": true,
+                        "xing": false,
+                        "email": true,
+                        "teamup": true,
+                        "google": true,
+                        "outlook": true,
+                        "outlook-web": true,
+                        "outlook-com": true,
+                        "apple": true,
+                        "other": true,
+                        "yahoo": false
+                    }
+                },
+                "calendar_views": {
+                    "default_view": "MW",
+                    "show_day_view": true,
+                    "show_week_view": true,
+                    "show_multiday_view": false,
+                    "show_multiweek_view": true,
+                    "show_month_view": true,
+                    "show_agenda_view": true,
+                    "show_list_view": true,
+                    "show_scheduler_view": true,
+                    "scheduler_date_range": "single-day",
+                    "scheduler_amount_of_unit": 1,
+                    "scheduler_resolution": "30m",
+                    "scheduler_hide_empty": false,
+                    "show_table_view": true,
+                    "show_year_view": true,
+                    "week_hide_weekend": false,
+                    "multiweek_number_of_weeks": 4,
+                    "timeline_default_date_range": "week",
+                    "timeline_default_number_of_days": 5,
+                    "timeline_default_number_of_weeks": 4,
+                    "timeline_default_zoom_level": 3,
+                    "table_cells": "",
+                    "multiday_number_of_days": 3,
+                    "agenda_date_range": "3months",
+                    "agenda_show_details": false,
+                    "list_date_range": "3months",
+                    "list_group_by": "month",
+                    "list_show_details": true,
+                    "year_number_of_months": 12
+                },
+                "date_time": {
+                    "tz_dynamic": false,
+                    "tz": "Europe/London",
+                    "tz_show": true,
+                    "date_locale": "en",
+                    "use_24h_times": false,
+                    "time_range_start": 6,
+                    "time_range_end": 24,
+                    "start_date_type": "current",
+                    "start_date": "2024-01-01",
+                    "start_date_pattern": "y1",
+                    "week_start": 0,
+                    "scroll_start_hour": 7,
+                    "default_event_duration": -1
+                },
+                "identity": {
+                    "title": "Team Calendar",
+                    "customize": false,
+                    "show_custom_logo": false,
+                    "logo_uri": "https:https://teamup.com/assets-20240405162619/build/img/sprite/logo-color.svg",
+                    "header_background_color": "#FFFFFF",
+                    "header_font_color": "#283842"
+                },
+                "link": {
+                    "name": "Administrator",
+                    "key": "ksigi8q9u8cpcqa5gy",
+                    "id": 18806907,
+                    "app_id": 3876185
+                },
+                "features": {
+                    "calendar_limit": 70,
+                    "daily_agenda": true,
+                    "file_storage": 107374182400,
+                    "max_file_size": 20971520,
+                    "company_cam": true,
+                    "passwords": true,
+                    "history": 120,
+                    "refresh_param": true,
+                    "file_upload": true,
+                    "notification_for_past": true,
+                    "import_feed_frequency": [
+                        43200,
+                        10080,
+                        720,
+                        240,
+                        60,
+                        15
+                    ],
+                    "show_footer_logo": true,
+                    "custom_field_limit": 20,
+                    "custom_field_option_limit": 70,
+                    "max_users": false,
+                    "attachments": true
+                },
+                "fields": {
+                    "definitions": [
+                        {
+                            "id": "builtin_title",
+                            "name": "",
+                            "type": "builtin_title",
+                            "type_data": {
+                                "min": 0,
+                                "is_always_enabled_field": true
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "builtin_calendars",
+                            "name": "",
+                            "type": "builtin_calendars",
+                            "type_data": {
+                                "min": 0,
+                                "shown_in_title": "hidden",
+                                "is_always_enabled_field": true,
+                                "hide_required": true
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "type",
+                            "name": "Type",
+                            "type": "choices",
+                            "type_data": {
+                                "options": [
+                                    {
+                                        "id": "annual_leave_pto",
+                                        "name": "Annual leave & PTO",
+                                        "active": true,
+                                        "hidden": false,
+                                        "color": 33,
+                                        "emoji": "😀"
+                                    },
+                                    {
+                                        "id": "sick_leave",
+                                        "name": "Sick leave",
+                                        "active": true,
+                                        "hidden": false,
+                                        "color": 2,
+                                        "emoji": "🙏"
+                                    },
+                                    {
+                                        "id": "business_travel",
+                                        "name": "Business Travel",
+                                        "active": true,
+                                        "hidden": false,
+                                        "color": 17,
+                                        "emoji": "✈"
+                                    }
+                                ],
+                                "max": 1,
+                                "min": 0,
+                                "shown_in_title": "emoji"
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "builtin_location",
+                            "name": "",
+                            "type": "builtin_location",
+                            "type_data": {
+                                "show_map_link": true,
+                                "min": 0,
+                                "shown_in_title": "hidden"
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "builtin_notes",
+                            "name": "",
+                            "type": "builtin_notes",
+                            "type_data": {
+                                "min": 0
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "builtin_signup",
+                            "name": "",
+                            "type": "builtin_signup",
+                            "type_data": {
+                                "default_enabled": false,
+                                "default_deadline_enabled": false,
+                                "default_deadline_offset": "P0D",
+                                "default_visibility": "users_with_modify_permission",
+                                "default_limit": 0
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "builtin_comments",
+                            "name": "",
+                            "type": "builtin_comments",
+                            "type_data": {
+                                "default_enabled": false,
+                                "default_visibility": "all_users"
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "builtin_attachments",
+                            "name": "",
+                            "type": "builtin_attachments",
+                            "type_data": {
+                                "default_enabled": false
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        },
+                        {
+                            "id": "builtin_who",
+                            "name": "",
+                            "type": "builtin_who",
+                            "type_data": {
+                                "min": 0,
+                                "shown_in_title": "value"
+                            },
+                            "active": true,
+                            "hidden": false,
+                            "creation_dt": "2024-04-03T16:27:14+00:00",
+                            "update_dt": null
+                        }
+                    ]
+                },
+                "subcalendars": [
+                    {
+                        "id": 13142976,
+                        "name": "Frank",
+                        "active": true,
+                        "color": 7,
+                        "overlap": true,
+                        "readonly": false,
+                        "creation_dt": "2024-04-03T16:27:17+00:00",
+                        "update_dt": null,
+                        "type": 0,
+                        "attributes": [],
+                        "number_of_users": 4
+                    },
+                    {
+                        "id": 13142977,
+                        "name": "Linda",
+                        "active": true,
+                        "color": 26,
+                        "overlap": true,
+                        "readonly": false,
+                        "creation_dt": "2024-04-03T16:27:17+00:00",
+                        "update_dt": null,
+                        "type": 0,
+                        "attributes": [],
+                        "number_of_users": 5
+                    },
+                    {
+                        "id": 13142978,
+                        "name": "Mark",
+                        "active": true,
+                        "color": 24,
+                        "overlap": true,
+                        "readonly": false,
+                        "creation_dt": "2024-04-03T16:27:17+00:00",
+                        "update_dt": null,
+                        "type": 0,
+                        "attributes": [],
+                        "number_of_users": 5
+                    },
+                    {
+                        "id": 13142979,
+                        "name": "Sandy",
+                        "active": true,
+                        "color": 10,
+                        "overlap": true,
+                        "readonly": false,
+                        "creation_dt": "2024-04-03T16:27:17+00:00",
+                        "update_dt": null,
+                        "type": 0,
+                        "attributes": [],
+                        "number_of_users": 4
+                    },
+                    {
+                        "id": 13142980,
+                        "name": "Team - all",
+                        "active": true,
+                        "color": 14,
+                        "overlap": true,
+                        "readonly": false,
+                        "creation_dt": "2024-04-03T16:27:17+00:00",
+                        "update_dt": null,
+                        "type": 0,
+                        "attributes": [],
+                        "number_of_users": 6
+                    }
+                ],
+                "user": null
+            }
+        }
+      '''
+    }
+  }
+}

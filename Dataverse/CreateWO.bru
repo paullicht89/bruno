@@ -1,0 +1,37 @@
+meta {
+  name: CreateWO
+  type: http
+  seq: 12
+}
+
+post {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/salesorders
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Prefer: return=representation
+}
+
+body:json {
+  {
+    "fsip_workordertype": 683440000,
+    "fsip_workorderdate": "2025-12-04",
+    "fsip_title": "Hours Import",
+    "fsip_division@odata.bind": "/fsip_divisions(9716e0ff-55a5-ec11-9840-000d3a5c16ba)",
+    "fsip_buildinglocation@odata.bind": "/fsip_buildinglocations(ead16c25-1caa-ec11-9840-000d3a307669)",
+    "customerid_account@odata.bind": "/accounts(25119b18-45a9-ec11-9840-000d3a307669)",
+    "fsip_projectworkorderid@odata.bind": "/new_projects(3b33c84c-430a-f011-bae2-000d3a307f92)",
+    "pricelevelid@odata.bind": "/pricelevels(89794d85-57a5-ec11-983f-000d3a5afc3b)",
+    "fsip_taxschedule@odata.bind": "/fsip_taxschedules(c764565e-42a9-ec11-9840-000d3a307669)",
+    "fsip_paymentterm@odata.bind": "/fsip_paymentterms(6fdf99fd-71a4-ec11-983f-000d3a5af927)",
+    "lcd_gocoprojhours": 802290000
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

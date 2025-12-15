@@ -1,0 +1,29 @@
+meta {
+  name: Get Shifts
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://api.connecteam.com/scheduler/v1/schedulers/{{oncall_sched}}/shifts?sort=created_at&order=asc&limit=100&offset=0&startTime=1736053200&endTime=1736571600
+  body: none
+  auth: inherit
+}
+
+params:query {
+  sort: created_at
+  order: asc
+  limit: 100
+  offset: 0
+  startTime: 1736053200
+  endTime: 1736571600
+}
+
+vars:pre-request {
+  oncall_sched: 10091434
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
