@@ -1,0 +1,32 @@
+meta {
+  name: GetJobs
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://api.connecteam.com/jobs/v1/jobs?includeDeleted=false&sort=title&order=asc&limit=20&offset=0
+  body: none
+  auth: inherit
+}
+
+params:query {
+  includeDeleted: false
+  sort: title
+  order: asc
+  limit: 20
+  offset: 0
+  ~jobIds: aa83c45d-7cef-48e5-86e4-fa8f2d924781
+  ~jobNames: *PROJ-0001031*
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

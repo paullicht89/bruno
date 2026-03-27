@@ -1,0 +1,22 @@
+meta {
+  name: Get Company Pay Rule Policies
+  type: http
+  seq: 6
+}
+
+get {
+  url: https://api.connecteam.com/company-policies/v1/pay-rule-policies
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

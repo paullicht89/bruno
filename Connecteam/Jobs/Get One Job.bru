@@ -1,0 +1,22 @@
+meta {
+  name: Get One Job
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.connecteam.com/jobs/v1/jobs/01d829e7-13b7-43c7-a934-3c7efb773c60
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

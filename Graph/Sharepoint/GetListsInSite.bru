@@ -1,0 +1,16 @@
+meta {
+  name: GetListsInSite
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites/cac23657-c591-41de-9007-482bf6c73a2b/lists
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

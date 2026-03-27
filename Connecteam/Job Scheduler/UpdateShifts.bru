@@ -1,0 +1,34 @@
+meta {
+  name: UpdateShifts
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://api.connecteam.com/scheduler/v1/schedulers/{{phone_sched}}/shifts?notifyUsers=false
+  body: json
+  auth: inherit
+}
+
+params:query {
+  notifyUsers: false
+}
+
+body:json {
+  [
+    {
+    "isOpenShift": false,
+    "isPublished": false,
+    "locationData": { "isReferencedToJob": true },
+    "startTime": 1767589200,
+    "endTime": "allday",
+    "title": "TESTING123",
+    "jobId": "e31c43c8-752a-8bac-23a3-df09cff06441"
+  }
+    ]
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

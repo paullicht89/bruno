@@ -1,0 +1,30 @@
+meta {
+  name: Assign User to Time Off Policy
+  type: http
+  seq: 2
+}
+
+put {
+  url: https://api.connecteam.com/time-off/v1/time-off-policies/timeOffPolicyId/assignments
+  body: json
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+body:json {
+  {
+      "userId": 111,
+      "balance": 999,
+      "unit": "hours"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: https://api.connecteam.com/scheduler/v1/schedulers/{{oncall_sched}}/shifts?sort=created_at&order=asc&limit=100&offset=0&startTime=1736053200&endTime=1736571600
+  url: https://api.connecteam.com/scheduler/v1/schedulers/{{phone_sched}}/shifts?sort=created_at&order=asc&limit=100&offset=0&startTime=1772427600&endTime=1774929600
   body: none
   auth: inherit
 }
@@ -15,12 +15,8 @@ params:query {
   order: asc
   limit: 100
   offset: 0
-  startTime: 1736053200
-  endTime: 1736571600
-}
-
-vars:pre-request {
-  oncall_sched: 10091434
+  startTime: 1772427600
+  endTime: 1774929600
 }
 
 settings {

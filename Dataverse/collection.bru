@@ -3,7 +3,7 @@ meta {
 }
 
 headers {
-  Prefer: odata.include-annotations="Odata.Community.Display.V1.FormattedValue"
+  Prefer: odata.include-annotations="OData.Community.Display.V1.FormattedValue"
 }
 
 auth {
@@ -23,4 +23,11 @@ auth:oauth2 {
   token_header_prefix: Bearer
   auto_fetch_token: true
   auto_refresh_token: false
+}
+
+vars:pre-request {
+  svc_mod: 343ed9c1-dab1-ec11-9840-0022480b39ba
+  svc_ni: 3d33cfcf-dab1-ec11-9840-0022480b39ba
+  div_mod: 9716e0ff-55a5-ec11-9840-000d3a5c16ba
+  div_nc: 9516e0ff-55a5-ec11-9840-000d3a5c16ba
 }

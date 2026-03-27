@@ -1,0 +1,28 @@
+meta {
+  name: Get MCDevs
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_maintenancecontract_devicesset?
+$select=fsip_maintenancecontract_devicesid,fsip_maintenancecontractid,new_servlocid&
+$filter=fsip_maintenancecontractid eq F434C60A-1C19-EF11-9F89-000D3A3BE10C
+  body: none
+  auth: inherit
+}
+
+params:query {
+  
+  $select: fsip_maintenancecontract_devicesid,fsip_maintenancecontractid,new_servlocid
+  
+  $filter: fsip_maintenancecontractid eq F434C60A-1C19-EF11-9F89-000D3A3BE10C
+  ~
+  $top: 5000
+  ~$filter: new_servlocid eq 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

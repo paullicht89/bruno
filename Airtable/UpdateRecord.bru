@@ -5,21 +5,19 @@ meta {
 }
 
 patch {
-  url: https://api.airtable.com/v0/appxJZBDtaEh9OYAj/tblFj2T0xUk4vvp1Z/rec1R4WL4eJT4AVIg
+  url: https://api.airtable.com/v0/{{base_id}}/{{table_id_time_off_rec}}/recakErcxkMF1BLXF
   body: json
   auth: inherit
 }
 
 body:json {
   {
-      "data": [
-        {
-          "fields": {
-            "Name": "333 Post Street"
-          }
-        }
-      ]
+    "fields": {
+      "title_or": "333 Post Street",
+      "hris_rec_id": "111"
     }
+  }
+  
 }
 
 settings {

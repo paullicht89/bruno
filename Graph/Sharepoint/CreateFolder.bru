@@ -1,0 +1,20 @@
+meta {
+  name: CreateFolder
+  type: http
+  seq: 2
+}
+
+post {
+  url: https://graph.microsoft.com/v1.0/drives/b!maevyBUfP0GgLAsmoBY7eN8BSvFlTw9KnXnW9JcvNmY9j3Uhajr5R74t6mhJb7Y9/root/children
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

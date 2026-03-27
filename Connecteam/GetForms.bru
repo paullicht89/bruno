@@ -1,13 +1,18 @@
 meta {
   name: GetForms
   type: http
-  seq: 10
+  seq: 6
 }
 
 get {
-  url: https://api.connecteam.com/forms/v1/forms
+  url: https://api.connecteam.com/forms/v1/forms?limit=300&offset=0
   body: none
   auth: inherit
+}
+
+params:query {
+  limit: 300
+  offset: 0
 }
 
 headers {

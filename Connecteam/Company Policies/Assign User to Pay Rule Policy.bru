@@ -1,0 +1,29 @@
+meta {
+  name: Assign User to Pay Rule Policy
+  type: http
+  seq: 2
+}
+
+put {
+  url: https://api.connecteam.com/company-policies/v1/pay-rule-policies/2947320/assignments
+  body: json
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+body:json {
+  {
+      "userId": 10584028,
+      "effectiveDate": "2025-04-22"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

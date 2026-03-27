@@ -12,21 +12,20 @@ post {
 
 headers {
   Accept: application/json
-  Prefer: return=representation
+  Prefer: return=representation,'odata.include-annotations="OData.Community.Display.V1.FormattedValue"
 }
 
 body:json {
   {
     "serviceid_serviceappointment@odata.bind": "/services(3d33cfcf-dab1-ec11-9840-0022480b39ba)",
     "subject": "Test SA - IGNORE",
-    "fsip_buildinglocation_serviceappointment@odata.bind": "/fsip_buildinglocations(cad76c25-1caa-ec11-9840-000d3a307669)",
-    "fsip_mappingaccount_serviceappointment@odata.bind": "/accounts(4d139b18-45a9-ec11-9840-000d3a307669)",
+    "fsip_buildinglocation_serviceappointment@odata.bind": "/fsip_buildinglocations(cd528075-7c09-ef11-9f8a-6045bd0a79af)",
+    "fsip_mappingaccount_serviceappointment@odata.bind": "/accounts(27119b18-45a9-ec11-9840-000d3a307669)",
     "fsip_overrideinfo": false,
-    "new_workorder_serviceappointment@odata.bind": "/salesorders(bc9aca06-5030-ed11-9db1-0022480402e8)",
-    "new_mod_serviceappointment@odata.bind": "/new_projects(0da4cbb8-4f30-ed11-9db1-0022480402e8)",
+    "new_workorder_serviceappointment@odata.bind": "/salesorders(98189eca-011f-f111-8341-000d3a306785)",
     "fsip_reasonforwork": "TEST SA IGNORE",
-    "scheduledstart": "2025-06-14T16:30:00Z",
-    "scheduledend": "2025-06-14T17:30:00Z",
+    "scheduledstart": "2026-06-14T16:30:00Z",
+    "scheduledend": "2026-06-14T17:30:00Z",
     "fsip_actualhours": 0
   }
 }

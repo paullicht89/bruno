@@ -1,0 +1,116 @@
+meta {
+  name: UpdateUser(s)
+  type: http
+  seq: 5
+}
+
+put {
+  url: https://api.connecteam.com/users/v1/users?editUsersByPhone=false&includeSmartGroupIds=true
+  body: json
+  auth: inherit
+}
+
+params:query {
+  editUsersByPhone: false
+  includeSmartGroupIds: true
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+body:json {
+  [
+    {
+      "userId": 9682326,
+      "customFields": [
+        {
+          "customFieldId": 9791785,
+          "value": [
+            { "id": 3 },
+            { "id": 4 },
+            { "id": 6 }
+          ]
+        },
+        {
+          "customFieldId": 9791730,
+          "value": [
+            { "id": 2 },
+            { "id": 5 }
+          ]
+        },
+        {
+          "customFieldId": 9791719,
+          "value": [
+            { "id": 2 }
+          ]
+        },
+        {
+          "customFieldId": 9791787,
+          "value": ""
+        },
+        {
+          "customFieldId": 9791788,
+          "value": ""
+        },
+        {
+          "customFieldId": 9791789,
+          "value": ""
+        },
+        {
+          "customFieldId": 9791790,
+          "value": ""
+        },
+        {
+          "customFieldId": 9791791,
+          "value": ""
+        },
+        {
+          "customFieldId": 9791792,
+          "value": ""
+        },
+        {
+          "customFieldId": 9791795,
+          "value": ""
+        },
+        {
+          "customFieldId": 9791796,
+          "value": ""
+        }
+      ]
+    }
+  ]
+  
+}
+
+vars:pre-request {
+  SUB_TEST_1_ID: 483e9868-8876-c306-100a-f0c8b21caf62
+  TEST_JOB_ID: a898e65c-3c4b-027e-aca5-6dc14c89cf9f
+  CF_CERTIFIED: 7983920
+  CF_PROJNO: 7983981
+  CF_PRESTIGE: 7987670
+  VALUE_CERTIFIED_NA: 1
+  VALUE_CERTIFIED_PWState: 1763402681360
+  VALUE_CERTIFIED_PWFed: 1763404773564
+  VALUE_CERTIFIED_CERTONLY: 1763402673658
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Use Variables to alter data. 
+  
+  URL = https://api.connecteam.com/jobs/v1/jobs/sub_job_id
+  
+  Required Fields:
+  - title
+  - parentId (if subjob)
+  - useParentData (true or false, subjob only)
+  
+  
+}

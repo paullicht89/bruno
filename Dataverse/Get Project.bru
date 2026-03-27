@@ -1,0 +1,26 @@
+meta {
+  name: Get Project
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/new_projects?$filter=new_projectnumber eq 'PROJ-0001266' and statuscode eq 1
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $filter: new_projectnumber eq 'PROJ-0001266' and statuscode eq 1
+  ~$select: salesorderid,statecode,statuscode,ordernumber,fsip_title,fsip_division,fsip_buildinglocation
+  ~$filter: statuscode eq 1
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

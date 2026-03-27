@@ -1,0 +1,16 @@
+meta {
+  name: Get Channels
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/teams/{{team_timeOff}}/channels
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

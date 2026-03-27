@@ -17,7 +17,7 @@ params:query {
 
 headers {
   Accept: application/json
-  Authorization: key ea5bb5dc9b769b30ca9c2202dc657a3e
+  Authorization: key {{rebrick_key}}
 }
 
 body:form-urlencoded {
@@ -26,18 +26,17 @@ body:form-urlencoded {
 }
 
 script:post-response {
-  // // Fixed the ReferenceError by using pm.response.json()
-  let responseBody = res.getBody();
+  const body = res.getBody(); // already parsed JSON by default
   
-  // Check if access token exists in the response
-  if (responseBody.user_token) {
-      // Save the token to collection variables
-      bru.setVar("userToken", responseBody.access_token);
-      console.log("Access token saved:", bru.getVar("userToken"));
+  if (body && body.user_token) {
+    // Best option: runtime var (works for the rest of this run/session)
+    bru.setVar("rebrick_token", body.user_token);
+  
+    console.log("Rebrickable token saved:", bru.getVar("rebrick_token"));
   } else {
-      console.log("Error obtaining Token");
-      console.log(res.getBody());
+    console.log("Error obtaining token. Body was:", body);
   }
+  
 }
 
 settings {

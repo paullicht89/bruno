@@ -1,0 +1,39 @@
+meta {
+  name: Instructions
+  type: http
+  seq: 11
+}
+
+get {
+  url: https://www.lego.com/en-us/service/buildinginstructions/10274
+  body: none
+  auth: inherit
+}
+
+tests {
+  const html = res.getBody();
+  
+  // Sanity check: show what type Bruno gave us
+  console.log("Body type:", typeof html);
+  
+  // Match LEGO BI PDFs
+  const re = /https:\/\/www\.lego\.com\/cdn\/product-assets\/product\.bi\.core\.pdf\/\d+\.pdf/gi;
+  const matches = (typeof html === "string" ? html.match(re) : []) || [];
+  const pdfs = [...new Set(matches)];
+  
+  console.log("Found PDFs:", pdfs);
+  
+  if (pdfs.length) {
+    bru.setVar("lego_instruction_pdfs", JSON.stringify(pdfs));
+    console.log("Saved lego_instruction_pdfs var");
+  } else {
+    // Show a clue if something weird happened
+    console.log("No PDFs found. First 300 chars:", ("" + html).slice(0, 300));
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

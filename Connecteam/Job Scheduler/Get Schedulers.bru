@@ -1,0 +1,16 @@
+meta {
+  name: Get Schedulers
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.connecteam.com/scheduler/v1/schedulers
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

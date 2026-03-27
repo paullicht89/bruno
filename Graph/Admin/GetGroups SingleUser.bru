@@ -1,0 +1,20 @@
+meta {
+  name: GetGroups SingleUser
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0//users/plicht@lcdelevator.com/memberOf
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

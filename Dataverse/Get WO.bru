@@ -5,11 +5,22 @@ meta {
 }
 
 get {
-  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/salesorders
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/salesorders?$filter=ordernumber eq 'WO-92395-S7N3' and statuscode eq 1&$select=salesorderid,statecode,statuscode,ordernumber,fsip_title,fsip_division,fsip_buildinglocation
   body: none
   auth: inherit
 }
 
+params:query {
+  $filter: ordernumber eq 'WO-92395-S7N3' and statuscode eq 1
+  $select: salesorderid,statecode,statuscode,ordernumber,fsip_title,fsip_division,fsip_buildinglocation
+  ~$filter: statuscode eq 1
+}
+
+headers {
+  : 
+}
+
 settings {
   encodeUrl: true
+  timeout: 0
 }

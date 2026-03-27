@@ -1,0 +1,70 @@
+meta {
+  name: UpdateJob
+  type: http
+  seq: 23
+}
+
+put {
+  url: https://api.connecteam.com/jobs/v1/jobs/{{TEST_JOB_ID}}
+  body: json
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+body:json {
+  {
+      "assign": { "type": "both" },
+      "customFields": [
+          {
+              "customFieldId": {{CF_CERTIFIED}},
+              "value": [{"id": {{VALUE_CERTIFIED_NA}}}]
+          },
+          {
+              "customFieldId": {{CF_PROJNO}},
+              "value": "PROJ-001TEST"
+          },
+          {
+              "customFieldId": {{CF_PRESTIGE}},
+              "value": "TestCode"
+          }
+      ],
+      "title": "TEST_JOB",
+      "code": "testing",
+      "description": "THIS IS USED FOR ADMIN/API TESTING! Do not clock in or edit this job!"
+  }
+}
+
+vars:pre-request {
+  SUB_TEST_1_ID: 483e9868-8876-c306-100a-f0c8b21caf62
+  TEST_JOB_ID: a898e65c-3c4b-027e-aca5-6dc14c89cf9f
+  CF_CERTIFIED: 7983920
+  CF_PROJNO: 7983981
+  CF_PRESTIGE: 7987670
+  VALUE_CERTIFIED_NA: 1
+  VALUE_CERTIFIED_PWState: 1763402681360
+  VALUE_CERTIFIED_PWFed: 1763404773564
+  VALUE_CERTIFIED_CERTONLY: 1763402673658
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+docs {
+  Use Variables to alter data. 
+  
+  URL = https://api.connecteam.com/jobs/v1/jobs/sub_job_id
+  
+  Required Fields:
+  - title
+  - parentId (if subjob)
+  - useParentData (true or false, subjob only)
+  
+  
+}
