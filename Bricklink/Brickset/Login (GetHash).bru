@@ -1,0 +1,41 @@
+meta {
+  name: Login (GetHash)
+  type: http
+  seq: 1
+}
+
+post {
+  url: https://brickset.com/api/v3.asmx/login
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+}
+
+body:text {
+  apiKey={{brickset_key}}&username={{brickset_user}}&password={{brickset_pass}}
+}
+
+body:form-urlencoded {
+  apiKey: {{brickset_key}}
+  username: {{brickset_user}}
+  password: {{brickset_pass}}
+}
+
+script:post-response {
+  console.log("Response body:", res.body);
+  
+  if (res.body?.status === "success" && res.body?.hash) {
+    bru.setEnvVar("userHash", res.body.hash, { persist: true });
+    console.log("Saved userHash:", res.body.hash);
+  } else {
+    console.log("Login did not return a hash.");
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

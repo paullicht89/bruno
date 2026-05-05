@@ -1,0 +1,31 @@
+meta {
+  name: GetTimeEntries copy
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.connecteam.com/time-clock/v1/time-clocks/{{tc_mod}}/time-activities?startDate=2026-05-01&endDate=2026-05-01&activityTypes=time_off&userIds=9682376
+  body: none
+  auth: inherit
+}
+
+params:query {
+  startDate: 2026-05-01
+  endDate: 2026-05-01
+  activityTypes: time_off
+  userIds: 9682376
+  ~activityTypes: shift
+  ~activityTypes: manual_break
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

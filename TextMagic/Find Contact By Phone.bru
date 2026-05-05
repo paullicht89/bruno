@@ -1,0 +1,16 @@
+meta {
+  name: Find Contact By Phone
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://rest.textmagic.com/api/v2/contacts/phone/15163158164
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

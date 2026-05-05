@@ -1,0 +1,22 @@
+meta {
+  name: Get Smartgroups
+  type: http
+  seq: 6
+}
+
+get {
+  url: https://api.connecteam.com/users/v1/smart-groups
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

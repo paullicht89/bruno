@@ -1,0 +1,16 @@
+meta {
+  name: Find Contact By ID
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://rest.textmagic.com/api/v2/contacts/98959704
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

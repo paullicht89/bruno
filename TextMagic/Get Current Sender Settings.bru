@@ -1,0 +1,16 @@
+meta {
+  name: Get Current Sender Settings
+  type: http
+  seq: 15
+}
+
+get {
+  url: https://rest.textmagic.com/api/v2/sender/settings/normalized
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

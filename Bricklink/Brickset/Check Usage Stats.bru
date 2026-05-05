@@ -1,0 +1,20 @@
+meta {
+  name: Check Usage Stats
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://brickset.com/api/v3.asmx/getKeyUsageStats
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  apiKey: {{brickset_key}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

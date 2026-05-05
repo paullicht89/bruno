@@ -1,0 +1,23 @@
+meta {
+  name: getSetCollection
+  type: http
+  seq: 6
+}
+
+post {
+  url: https://brickset.com/api/v3.asmx/getCollection
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  apiKey: {{brickset_key}}
+  userHash: {{userHash}}
+  ~params: {'setNumber':'40689-1'}
+  ~params: {'setNumber':TWN503'}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

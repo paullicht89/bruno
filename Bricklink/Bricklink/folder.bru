@@ -1,8 +1,147 @@
 meta {
   name: Bricklink
-  seq: 9
+  seq: 2
 }
 
 auth {
   mode: inherit
+}
+
+script:pre-request {
+  function pctEncode(str) {
+    return encodeURIComponent(String(str))
+      .replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  }
+  
+  function normalizeUrl(rawUrl) {
+    const u = new URL(rawUrl);
+    const protocol = u.protocol.toLowerCase();
+    const hostname = u.hostname.toLowerCase();
+  
+    let port = u.port;
+    const isDefaultPort =
+      (protocol === "http:" && port === "80") ||
+      (protocol === "https:" && port === "443");
+  
+    const authority = isDefaultPort || !port ? hostname : `${hostname}:${port}`;
+    return `${protocol}//${authority}${u.pathname}`;
+  }
+  
+  function collectQueryParams(rawUrl) {
+    const u = new URL(rawUrl);
+    const pairs = [];
+    for (const [k, v] of u.searchParams.entries()) {
+      pairs.push([k, v]);
+    }
+    return pairs;
+  }
+  
+  function parseFormUrlEncoded(body) {
+    const pairs = [];
+    if (!body || typeof body !== "string") return pairs;
+  
+    for (const part of body.split("&")) {
+      if (!part) continue;
+      const eq = part.indexOf("=");
+      if (eq === -1) {
+        pairs.push([decodeURIComponent(part), ""]);
+      } else {
+        const k = part.slice(0, eq);
+        const v = part.slice(eq + 1);
+        pairs.push([
+          decodeURIComponent(k.replace(/\+/g, " ")),
+          decodeURIComponent(v.replace(/\+/g, " "))
+        ]);
+      }
+    }
+    return pairs;
+  }
+  
+  // ---- credentials ----
+  const consumerKey = bru.getEnvVar("bl_consumer_key");
+  const consumerSecret = bru.getEnvVar("bl_consumer_secret");
+  const token = bru.getEnvVar("bl_token");
+  const tokenSecret = bru.getEnvVar("bl_token_secret");
+  
+  if (!consumerKey || !consumerSecret || !token || !tokenSecret) {
+    throw new Error("Missing one or more BrickLink OAuth environment variables.");
+  }
+  
+  // ---- request info ----
+  const method = req.getMethod().toUpperCase();
+  const rawUrl = req.getUrl();
+  const baseUrl = normalizeUrl(rawUrl);
+  
+  // ---- oauth params ----
+  const oauthParams = {
+    oauth_consumer_key: consumerKey,
+    oauth_token: token,
+    oauth_nonce: crypto.randomBytes(16).toString("hex"),
+    oauth_timestamp: Math.floor(Date.now() / 1000).toString(),
+    oauth_signature_method: "HMAC-SHA1",
+    oauth_version: "1.0"
+  };
+  
+  // ---- collect params for signature ----
+  let allParams = [];
+  
+  // query params
+  allParams.push(...collectQueryParams(rawUrl));
+  
+  // body params only if x-www-form-urlencoded
+  const contentType = req.getHeader("Content-Type") || req.getHeader("content-type") || "";
+  if (method !== "GET" && contentType.includes("application/x-www-form-urlencoded")) {
+    const body = req.getBody({ raw: true });
+    allParams.push(...parseFormUrlEncoded(body));
+  }
+  
+  // oauth params (except signature)
+  allParams.push(...Object.entries(oauthParams));
+  
+  // ---- normalize params ----
+  const normalizedParams = allParams
+    .map(([k, v]) => [pctEncode(k), pctEncode(v)])
+    .sort((a, b) => {
+      if (a[0] < b[0]) return -1;
+      if (a[0] > b[0]) return 1;
+      if (a[1] < b[1]) return -1;
+      if (a[1] > b[1]) return 1;
+      return 0;
+    })
+    .map(([k, v]) => `${k}=${v}`)
+    .join("&");
+  
+  // ---- signature base string ----
+  const baseString = [
+    method,
+    pctEncode(baseUrl),
+    pctEncode(normalizedParams)
+  ].join("&");
+  
+  // ---- signing key ----
+  const signingKey = `${pctEncode(consumerSecret)}&${pctEncode(tokenSecret)}`;
+  
+  // ---- signature ----
+  const signature = crypto
+    .createHmac("sha1", signingKey)
+    .update(baseString)
+    .digest("base64");
+  
+  oauthParams.oauth_signature = signature;
+  
+  // ---- build Authorization header ----
+  const authHeader =
+    "OAuth " +
+    Object.entries(oauthParams)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([k, v]) => `${pctEncode(k)}="${pctEncode(v)}"`)
+      .join(", ");
+  
+  req.setHeader("Authorization", authHeader);
+  
+  console.log("BrickLink OAuth header set.");
+  console.log("Method:", method);
+  console.log("Base URL:", baseUrl);
+  console.log("Normalized params:", normalizedParams);
+  console.log("Auth header:", authHeader);
 }

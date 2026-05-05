@@ -1,0 +1,16 @@
+meta {
+  name: Get Teams Channel Lists
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites/a35b95fe-5116-4a1f-b1ff-0b34217752d0/lists
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

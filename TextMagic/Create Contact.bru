@@ -1,0 +1,46 @@
+meta {
+  name: Create Contact
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://rest.textmagic.com/api/v2/normalized
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "firstName": "Charles",
+    "lastName": "Conway",
+    "phone": "447860021130",
+    "email": "charles@example.com",
+    "companyName": "Example Ltd.",
+    "lists": "10541,18599",
+    "favorited": false,
+    "blocked": false,
+    "type": 1,
+    "customFieldValues": [
+      {
+        "id": 515,
+        "userCustomFieldId": 515,
+        "name": "Custom name",
+        "value": "Custom value",
+        "createdAt": "2015-02-11T07:33:19+0000"
+      }
+    ],
+    "local": 0,
+    "country": "US",
+    "tags": [
+      23,
+      45
+    ],
+    "owner": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

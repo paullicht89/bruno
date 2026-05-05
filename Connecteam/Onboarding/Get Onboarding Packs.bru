@@ -1,0 +1,22 @@
+meta {
+  name: Get Onboarding Packs
+  type: http
+  seq: 7
+}
+
+get {
+  url: https://api.connecteam.com/onboarding/v1/packs
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

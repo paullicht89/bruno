@@ -1,0 +1,26 @@
+meta {
+  name: Get SubThemes
+  type: http
+  seq: 8
+}
+
+post {
+  url: https://brickset.com/api/v3.asmx/getSubthemes
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  ~apiKey: {{brickset_key}}
+  ~: 
+}
+
+body:form-urlencoded {
+  apiKey: {{brickset_key}}
+  theme: 4 Juniors
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,16 @@
+meta {
+  name: Get Available Sender Settings
+  type: http
+  seq: 14
+}
+
+get {
+  url: https://rest.textmagic.com/api/v2/sources
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

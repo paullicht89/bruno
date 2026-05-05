@@ -1,0 +1,25 @@
+meta {
+  name: Edit List
+  type: http
+  seq: 8
+}
+
+put {
+  url: https://rest.textmagic.com/api/v2/lists/{id}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Private list",
+    "shared": false,
+    "favorited": false,
+    "isDefault": false
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

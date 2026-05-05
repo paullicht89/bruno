@@ -1,0 +1,22 @@
+meta {
+  name: Get Onboarding Pack Assignments
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://api.connecteam.com/onboarding/v1/packs/40692/assignments
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,22 @@
+meta {
+  name: Remove Contacts From List
+  type: http
+  seq: 10
+}
+
+delete {
+  url: https://rest.textmagic.com/api/v2/lists/{id}/contacts
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "contacts": "318,454,30091"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

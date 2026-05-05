@@ -5,9 +5,18 @@ meta {
 }
 
 get {
-  url: https://graph.microsoft.com/v1.0/sites/cac23657-c591-41de-9007-482bf6c73a2b/lists/40bd60df-6d89-4952-b67b-749e34abf45b/items
+  url: https://graph.microsoft.com/v1.0/sites/a35b95fe-5116-4a1f-b1ff-0b34217752d0/lists/84178aa4-f362-46ba-a5d0-1bee7378f39a/items?expand=fields
   body: none
   auth: inherit
+}
+
+params:query {
+  expand: fields
+  ~filter: fields/PostingStatus eq 'Publish'
+}
+
+headers {
+  Prefer: HonorNonIndexedQueriesWarningMayFailRandomly
 }
 
 settings {

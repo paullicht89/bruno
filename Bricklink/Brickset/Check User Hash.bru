@@ -1,0 +1,21 @@
+meta {
+  name: Check User Hash
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://brickset.com/api/v3.asmx/checkUserHash
+  body: formUrlEncoded
+  auth: inherit
+}
+
+body:form-urlencoded {
+  apiKey: {{brickset_key}}
+  userHash: {{userHash}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

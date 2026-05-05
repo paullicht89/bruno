@@ -1,0 +1,35 @@
+meta {
+  name: Get Timesheet Totals
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.connecteam.com/time-clock/v1/time-clocks/{{tc_other}}/timesheet?startDate=2026-05-01&endDate=2026-05-01&userIds=9682376&activityTypes=time_off
+  body: none
+  auth: inherit
+}
+
+params:query {
+  startDate: 2026-05-01
+  endDate: 2026-05-01
+  userIds: 9682376
+  activityTypes: time_off
+  ~activityTypes: shift
+  ~activityTypes: manual_break
+  ~groupIds: 
+  ~jobIds: 
+  ~isApproved: 
+  ~isLocked: 
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

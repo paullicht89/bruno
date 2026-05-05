@@ -1,0 +1,40 @@
+meta {
+  name: Send Message
+  type: http
+  seq: 12
+}
+
+post {
+  url: https://rest.textmagic.com/api/v2/messages
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "text": "Hello, how are you?",
+    "templateId": 1,
+    "sendingTime": 1565606455,
+    "sendingDateTime": "2020-05-27 13:02:33",
+    "sendingTimezone": "America/Buenos_Aires",
+    "contacts": "1,2,3,4",
+    "lists": "1,2,3,4",
+    "phones": "15163158164",
+    "cutExtra": true,
+    "partsCount": 6,
+    "referenceId": 1,
+    "from": "Test sender id",
+    "rrule": "FREQ=YEARLY;BYMONTH=1;BYMONTHDAY=1;COUNT=1",
+    "createChat": false,
+    "tts": false,
+    "local": false,
+    "localCountry": "US",
+    "destination": "mms",
+    "resources": "tmauKcSmwflB77kLQ15904023426649.jpg"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

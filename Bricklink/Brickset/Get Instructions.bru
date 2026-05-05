@@ -1,0 +1,28 @@
+meta {
+  name: Get Instructions
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://brickset.com/api/v3.asmx/getInstructions2
+  body: formUrlEncoded
+  auth: inherit
+}
+
+params:query {
+  ~apiKey: {{brickset_key}}
+  ~: 
+}
+
+body:form-urlencoded {
+  apiKey: {{brickset_key}}
+  setNumber: 40689-1
+  ~string: {'setNumber':'40689-1'}
+  ~userHash: {{userHash}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

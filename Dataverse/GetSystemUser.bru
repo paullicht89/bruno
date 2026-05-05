@@ -5,23 +5,21 @@ meta {
 }
 
 get {
-  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/systemusers?$filter=domainname eq 'rburai@lcdelevator.com'
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/systemusers?$filter=systemuserid eq '78d83ac6-0843-f111-88b5-000d3a306dfd'
   body: none
-  auth: bearer
+  auth: inherit
 }
 
 params:query {
-  $filter: domainname eq 'rburai@lcdelevator.com'
+  $filter: systemuserid eq '78d83ac6-0843-f111-88b5-000d3a306dfd'
+  ~$filter: domainname eq 'jcurrie@lcdelevator.onmicrosoft.com'
 }
 
 headers {
   Accept: application/json
 }
 
-auth:bearer {
-  token: {{dv_token}}
-}
-
 settings {
   encodeUrl: true
+  timeout: 0
 }

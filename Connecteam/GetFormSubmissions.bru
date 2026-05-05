@@ -1,11 +1,11 @@
 meta {
   name: GetFormSubmissions
   type: http
-  seq: 10
+  seq: 8
 }
 
 get {
-  url: https://api.connecteam.com/forms/v1/forms/10386293/form-submissions?limit=100&offset=0
+  url: https://api.connecteam.com/forms/v1/forms/10386293/form-submissions?limit=100&offset=0&userIds=111
   body: none
   auth: inherit
 }
@@ -13,6 +13,9 @@ get {
 params:query {
   limit: 100
   offset: 0
+  userIds: 111
+  ~submittingEndTime: 123
+  ~submittingStartTimestamp: 456
 }
 
 headers {

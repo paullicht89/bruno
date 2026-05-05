@@ -1,0 +1,16 @@
+meta {
+  name: Get MSTeams Team SiteId
+  type: http
+  seq: 11
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/groups/0f2a96c8-72f0-4046-90df-cc5303af36f2/sites/root
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
