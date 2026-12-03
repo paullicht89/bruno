@@ -1,0 +1,41 @@
+meta {
+  name: CreateSA
+  type: http
+  seq: 9
+}
+
+post {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/serviceappointments
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Prefer: return=representation,'odata.include-annotations="OData.Community.Display.V1.FormattedValue"
+}
+
+body:json {
+  {
+    "serviceid_serviceappointment@odata.bind": "/services(a28cde9d-dab1-ec11-9840-0022480b39ba)",
+    "subject": "{fb_devices.device_name} - {test_type}",
+    "fsip_buildinglocation@odata.bind": "/fsip_buildinglocations({fb_device.dataverse_id})",
+    "fsip_mappingaccount@odata.bind": "/accounts(fb_accounts.dataverse_id)",
+    "fsip_overrideinfo": false,
+    "new_workorder@odata.bind": "/salesorders(salesorderid from created work order OR fb_work_orders.dataverse_id)",
+    "fsip_reasonforwork": "Perform {test_type} Inspection",
+    "scheduledstart": "YYYY-MM-DDTHH:mm:ssZ",
+    "scheduledend": "YYYY-MM-DDTHH:mm:ssZ {+1 hr after start}",
+    "fsip_actualhours": 0,
+    "statuscode": 4, 
+    "new_car@odata.bind": "/new_servlocs( fb_devices.dataverse_id)",
+    "fsip_safetytest@odata.bind": "/fsip_safetytests(public or dv_sandbox . fb_safety_tests.dataverse_id)",
+    "fsip_resourcestext": "{assigned fb_users.fb_name OR .name}"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,5 @@
+name: NTFY
+variables:
+  - secret: true
+    name: hris_service_token
+    description: ""

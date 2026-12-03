@@ -1,0 +1,37 @@
+meta {
+  name: CreateWO
+  type: http
+  seq: 12
+}
+
+post {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/salesorders
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Prefer: return=representation
+}
+
+body:json {
+  {
+    "fsip_workordertype": 683440000,
+    "fsip_workorderdate": "YYYY-MM-DD",
+    "fsip_title": "{YEAR YYYY} - {TESTING_AUTHORITY} TESTING",
+    "fsip_division@odata.bind": "/fsip_divisions(9f16e0ff-55a5-ec11-9840-000d3a5c16ba)",
+    "fsip_buildinglocation@odata.bind": "/fsip_buildinglocations({public or dv_sandbox . fb_buildings.dataverse_id})",
+    "customerid_account@odata.bind": "/accounts(public or dv_sandbox . fb_accounts.dataveres_id)",
+    "pricelevelid@odata.bind": "/pricelevels(89794d85-57a5-ec11-983f-000d3a5afc3b)",
+    "fsip_taxschedule@odata.bind": "/fsip_taxschedules(public or dv_sandbox . fb_buildings.tax_schedule)",
+    "fsip_paymentterm@odata.bind": "/fsip_paymentterms(public or dv_sandbox . fb_buildings.payment_terms)",
+    "fsip_safetytest@odata.bind": "/fsip_safetytests(public or dv_sandbox . fb_safety_tests.dataverse_id)",
+    "description": "Perform {number of devices} {test type(s)}"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,28 @@
+meta {
+  name: GetSystemUser
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://testlcdelevator.crm.dynamics.com/api/data/v9.2/systemusers?$filter=contains(domainname,'lcdelevator.com')&$select=fullname,systemuserid,domainname,createdon,modifiedon
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $filter: contains(domainname,'lcdelevator.com')
+  $select: fullname,systemuserid,domainname,createdon,modifiedon
+  ~$filter: systemuserid eq '0af5f82b-0baa-ec11-9840-000d3a302927'
+  ~$filter: domainname eq 'jcurrie@lcdelevator.onmicrosoft.com'
+  ~$filter: Microsoft.Dynamics.CRM.Contains(PropertyName='domainname',PropertyValue='lcdelevator')
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

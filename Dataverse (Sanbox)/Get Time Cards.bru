@@ -1,0 +1,32 @@
+meta {
+  name: Get Time Cards
+  type: http
+  seq: 16
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_timecards?$top=10&$filter=_fsip_service_value eq '{{new_install_svc}}' or _fsip_service_value eq '{{mod_svc}}'
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $top: 10
+  $filter: _fsip_service_value eq '{{new_install_svc}}' or _fsip_service_value eq '{{mod_svc}}'
+  ~$select: salesorderid,statecode,statuscode,ordernumber,fsip_title,fsip_division,fsip_buildinglocation
+  ~$filter: statuscode ne 1
+}
+
+headers {
+  : 
+}
+
+vars:pre-request {
+  new_install_svc: 3d33cfcf-dab1-ec11-9840-0022480b39ba
+  mod_svc: 343ed9c1-dab1-ec11-9840-0022480b39ba
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,99 @@
+meta {
+  name: Get WO
+  type: http
+  seq: 12
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/salesorders?$filter=_fsip_projectworkorderid_value eq '0da4cbb8-4f30-ed11-9db1-0022480402e8' and lcd_gocoprojhours eq 802290000
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $filter: _fsip_projectworkorderid_value eq '0da4cbb8-4f30-ed11-9db1-0022480402e8' and lcd_gocoprojhours eq 802290000
+  ~$select: salesorderid,statecode,statuscode,fsip_title,_fsip_division_value,description,fsip_workordertype,_fsip_buildinglocation_value,fsip_workorderdate,ordernumber,statuscode,lcd_gocoprojhours,description
+  ~$filter: lcd_gocoprojhours eq 802290000
+  ~$filter: ordernumber eq 'WO-55767-S1L2Q'
+  ~$filter: ordernumber eq 'WO-92395-S7N3' and statuscode eq 1
+  ~$filter: statuscode eq 1
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
+
+example {
+  name: getWo-filter=wo# and select
+  
+  request: {
+    url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/salesorders?$select=salesorderid,statecode,statuscode,ordernumber,fsip_title,fsip_division,fsip_buildinglocation&$filter=ordernumber eq 'WO-55767-S1L2Q'
+    method: GET
+    mode: none
+    params:query: {
+      $select: salesorderid,statecode,statuscode,ordernumber,fsip_title,fsip_division,fsip_buildinglocation
+      $filter: ordernumber eq 'WO-55767-S1L2Q'
+      ~$filter: ordernumber eq 'WO-92395-S7N3' and statuscode eq 1
+      ~$filter: statuscode eq 1
+    }
+  
+    headers: {
+      : 
+    }
+  }
+  
+  response: {
+    headers: {
+      cache-control: no-cache
+      allow: OPTIONS,GET,HEAD,POST
+      content-type: application/json; odata.metadata=minimal
+      expires: -1
+      vary: Accept-Encoding
+      x-ms-service-request-id: 089f18d7-d92e-47f8-9eda-e394375359f9
+      strict-transport-security: max-age=31536000; includeSubDomains
+      req_id: 089f18d7-d92e-47f8-9eda-e394375359f9
+      authactivityid: 0a900186-cd25-49dc-a943-4d05fe0f4e13
+      x-ms-dop-hint: 48
+      x-ms-ratelimit-time-remaining-xrm-requests: 1,199.31
+      x-ms-ratelimit-burst-remaining-xrm-requests: 7997
+      x-content-type-options: nosniff
+      odata-version: 4.0
+      preference-applied: odata.include-annotations="OData.Community.Display.V1.FormattedValue"
+      x-source: 772082119715314949495921222211512059315520130159287031191601382462078961724896, 4224125224328352491186163116321432524197442531198562145121901591902198517869188157
+      public: OPTIONS,GET,HEAD,POST
+      date: Tue, 05 May 2026 19:55:54 GMT
+      content-length: 322
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "@odata.context": "https://lcdelevator.crm.dynamics.com/api/data/v9.2/$metadata#salesorders(salesorderid,statecode,statuscode,ordernumber,fsip_title,fsip_division,fsip_buildinglocation)",
+          "value": [
+            {
+              "@odata.etag": "W/\"124278283\"",
+              "statecode@OData.Community.Display.V1.FormattedValue": "Active",
+              "statecode": 0,
+              "salesorderid": "46951c43-d128-ef11-840b-000d3a32e8ec",
+              "ordernumber": "WO-55767-S1L2Q",
+              "statuscode@OData.Community.Display.V1.FormattedValue": "Active",
+              "statuscode": 1,
+              "fsip_title": "GoCo Hours Import"
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

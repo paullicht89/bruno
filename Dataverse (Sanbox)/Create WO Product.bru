@@ -1,0 +1,37 @@
+meta {
+  name: Create WO Product
+  type: http
+  seq: 29
+}
+
+post {
+  url: https://testlcdelevator.crm.dynamics.com/api/data/v9.2/salesorderdetails
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Prefer: return=representation
+}
+
+body:json {
+  {
+    "salesorderid@odata.bind": "/salesorders(a2047f2d-8fc9-f111-aaad-7ced8d3b40b1)",
+    "fsip_productname": "TEST",
+    "description": "Perform {test-type} at {building name} - Device {device name}",
+    "quantity": 1,
+    "fsip_setprice": true,
+    "priceperunit": {fb_safety_test.test_price OR 0},
+    "fsip_taxable1": 683440000,
+    "fsip_costcategory":   683440000,
+    "uomid@odata.bind": "/uoms(d32a868b-79b6-ec11-983f-0022480497c3)",
+    "productid@odata.bind": "/products(ce9f3368-bd06-ee11-8f6e-6045bd03814f)",
+    "lcd_po": 802290001 ## ONLY IN SANDBOX
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

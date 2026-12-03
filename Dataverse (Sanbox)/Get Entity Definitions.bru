@@ -1,0 +1,24 @@
+meta {
+  name: Get Entity Definitions
+  type: http
+  seq: 28
+}
+
+get {
+  url: https://testlcdelevator.crm.dynamics.com/api/data/v9.2/EntityDefinitions(LogicalName='fsip_safetytest')/ManyToOneRelationships?$select=SchemaName,ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: SchemaName,ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

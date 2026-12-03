@@ -1,0 +1,65 @@
+info:
+  name: List Records (w Filter)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://tables.zite.com/api/v1/bases/{{insp_db}}/tables/{{users}}/records/list
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+      "filter": {
+              "field": "fb_user_guid",
+              "equals": "0af5f82b-0baa-ec11-9840-000d3a302927"
+        }
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  https://developers.zite.com/api/records/list-records
+
+  sample curl
+
+  curl --request POST \
+    --url https://tables.zite.com/api/v1/bases/{databaseId}/tables/{tableId}/records/list \
+    --header 'Authorization: Bearer <token>' \
+    --header 'Content-Type: application/json' \
+    --data '
+  {
+    "sort": [
+      {
+        "field": "name",
+        "direction": "asc"
+      },
+      {
+        "field": "createdAt",
+        "direction": "desc"
+      }
+    ],
+    "filter": {
+      "and": [
+        {
+          "field": "Status",
+          "equals": "Active"
+        },
+        {
+          "field": "Amount",
+          "greater_than": 100
+        }
+      ]
+    },
+    "limit": 500,
+    "offset": 0
+  }
+  '

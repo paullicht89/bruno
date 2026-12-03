@@ -1,0 +1,56 @@
+info:
+  name: Get Record by ID
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: https://tables.zite.com/api/v1/bases/{{insp_db}}/tables/{{reports_needed}}/records/3f561405-3bb6-4437-a07c-716a38dcad67
+  headers:
+    - name: Content-Type
+      value: application/json
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  https://developers.zite.com/api/records/list-records
+
+  sample curl
+
+  curl --request POST \
+    --url https://tables.zite.com/api/v1/bases/{databaseId}/tables/{tableId}/records/list \
+    --header 'Authorization: Bearer <token>' \
+    --header 'Content-Type: application/json' \
+    --data '
+  {
+    "sort": [
+      {
+        "field": "name",
+        "direction": "asc"
+      },
+      {
+        "field": "createdAt",
+        "direction": "desc"
+      }
+    ],
+    "filter": {
+      "and": [
+        {
+          "field": "Status",
+          "equals": "Active"
+        },
+        {
+          "field": "Amount",
+          "greater_than": 100
+        }
+      ]
+    },
+    "limit": 500,
+    "offset": 0
+  }
+  '

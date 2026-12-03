@@ -1,0 +1,16 @@
+name: Zite
+variables:
+  - name: insp_db
+    value: 22abd33ff36cf1b6
+    description: ""
+  - name: reports_needed
+    value: twsMxSx5tCh
+    description: ""
+  - name: submissions
+    value: tudHtTWCYoh
+    description: ""
+  - name: users
+    value: t5Ccrpz9trx
+    description: ""
+  - secret: true
+    name: api_key

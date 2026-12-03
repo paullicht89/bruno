@@ -1,0 +1,26 @@
+meta {
+  name: PatchSystemUser
+  type: http
+  seq: 6
+}
+
+patch {
+  url: https://testlcdelevator.crm.dynamics.com/api/data/v9.2/systemusers(0af5f82b-0baa-ec11-9840-000d3a302927)
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "lcd_teamupcalendarid": 15900084
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

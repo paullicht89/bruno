@@ -1,0 +1,21 @@
+info:
+  name: Re-Geocode Spreadsheet
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: https://app.maptive.com/api/v2.0/spreadsheet/{{maint_test_sheet}}/re-geocode
+  body:
+    type: json
+    data: |-
+      {
+        "webhook_url": "https://webhook.site/your-random-id"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

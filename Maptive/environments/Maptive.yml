@@ -1,0 +1,16 @@
+name: Maptive
+variables:
+  - name: maint_test_map
+    value: "84518"
+    description: ""
+  - name: maint_test_sheet
+    value: "55968"
+    description: ""
+  - name: maint_devices_map
+    value: "88613"
+    description: ""
+  - name: maint_devices_sheet
+    value: "59143"
+    description: ""
+  - secret: true
+    name: api_key

@@ -1,0 +1,34 @@
+meta {
+  name: Dataverse
+}
+
+headers {
+  Prefer: odata.include-annotations="OData.Community.Display.V1.FormattedValue"
+}
+
+auth {
+  mode: oauth2
+}
+
+auth:oauth2 {
+  grant_type: client_credentials
+  access_token_url: https://login.microsoftonline.com/{{dv_tenantId}}/oauth2/v2.0/token
+  refresh_token_url: 
+  client_id: {{dv_clientId}}
+  client_secret: {{dv_clientSecret}}
+  scope: {{dv_sandboxUrl}}/.default
+  credentials_placement: body
+  credentials_id: credentials
+  token_source: access_token
+  token_placement: header
+  token_header_prefix: Bearer
+  auto_fetch_token: true
+  auto_refresh_token: false
+}
+
+vars:pre-request {
+  svc_mod: 343ed9c1-dab1-ec11-9840-0022480b39ba
+  svc_ni: 3d33cfcf-dab1-ec11-9840-0022480b39ba
+  div_mod: 9716e0ff-55a5-ec11-9840-000d3a5c16ba
+  div_nc: 9516e0ff-55a5-ec11-9840-000d3a5c16ba
+}

@@ -1,0 +1,45 @@
+info:
+  name: Add Website Request to Sharepoint
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://default19d27df356bc471d88fb037ddb8106.f2.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/cddcb976153845af83a855f88fa057e9/triggers/manual/paths/invoke?api-version=1&sp=/triggers/manual/run&sv=1.0&sig=yzLv1hbTd6s2uEGrDUjXdDf3X57niwyQb0guGIWArco
+  headers:
+    - name: Content-Type
+      value: application/json
+  params:
+    - name: api-version
+      value: "1"
+      type: query
+    - name: sp
+      value: /triggers/manual/run
+      type: query
+    - name: sv
+      value: "1.0"
+      type: query
+    - name: sig
+      value: yzLv1hbTd6s2uEGrDUjXdDf3X57niwyQb0guGIWArco
+      type: query
+  body:
+    type: json
+    data: |-
+      {
+      "fullName": "Jane Doe (TEST)",
+      "email": "jane@example.com",
+      "phone": "(516) 555-0123",
+      "requestType": "Preventative maintenance",
+      "buildingAddress": "120 Broadway, New York, NY 10271",
+      "numberOfElevators": "4",
+      "message": "TESTING - Looking for a monthly maintenance proposal for our commercial passenger elevators.",
+      "submittedAt": "2026-11-05T21:22:00.000Z",
+      "sourcePage": "/contact"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+meta {
+  name: Get Definitions
+  type: http
+  seq: 14
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/EntityDefinitions(LogicalName='fsip_maintenancecontract_devices')/Attributes?$select=LogicalName,AttributeType
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: LogicalName,AttributeType
+  ~$top: 5000
+  ~$top: 5000
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

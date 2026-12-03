@@ -1,0 +1,24 @@
+meta {
+  name: Get  Divisions
+  type: http
+  seq: 18
+}
+
+get {
+  url: https://testlcdelevator.crm.dynamics.com/api/data/v9.2/fsip_divisions
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~$filter: statuscode eq 1
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

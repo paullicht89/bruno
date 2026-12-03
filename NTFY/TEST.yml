@@ -1,0 +1,27 @@
+info:
+  name: TEST
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://ntfy.lcd.nyc/hr-alerts
+  headers:
+    - name: Authorization
+      value: Bearer {{hris_service_token}}
+    - name: Title
+      value: HRIS Test
+    - name: Priority
+      value: high
+    - name: Tags
+      value: white_check_mark
+  body:
+    type: json
+    data: '"The HRIS can successfully publish notifications."'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

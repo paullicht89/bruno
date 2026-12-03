@@ -1,0 +1,44 @@
+info:
+  name: Add Row to Sheet
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: https://app.maptive.com/api/v2.0/spreadsheet/{{maint_devices_sheet}}
+  body:
+    type: json
+    data: |-
+      {
+          "rows": [
+              [
+                  "TEST_LOCATION_1",
+                  "1624 Wakefield Drive",
+                  "Brandon",
+                  "FL",
+                  "33511",
+                  "USA",
+                  "TEST_MECH",
+                  "",
+                  "TEST_FREQ",
+                  "100",
+                  "",
+                  "Florida",
+                  "MC-TEST",
+                  "123-222-333",
+                  "FL123",
+                  "TEST BUILDING",
+                  "TEST",
+                  "LIMITED TEST",
+                  "ROOFTOP"            
+              ]
+          ],
+          "geocode": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

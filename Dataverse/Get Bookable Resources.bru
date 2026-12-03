@@ -5,18 +5,18 @@ meta {
 }
 
 get {
-  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/bookableresources?$top=1&$select=statuscode,name,_userid_value&$expand=UserId($select=fullname,domainname,systemuserid)
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/bookableresources?$select=statuscode,name,_userid_value&$expand=UserId($select=fullname,domainname,systemuserid)
   body: none
   auth: inherit
 }
 
 params:query {
-  $top: 1
   $select: statuscode,name,_userid_value
   $expand: UserId($select=fullname,domainname,systemuserid)
+  ~$top: 100
   ~$filter: fullname eq 'No Mechanic'
   ~$filter: Microsoft.Dynamics.CRM.Contains(PropertyName='fullname',PropertyValue='esposito')
-  ~$filter: statuscode eq 1
+  ~$filter: statuscode eq 0
   ~$filter: lcd_connecteamid eq '12345678'
   ~$filter: fsip_employeenumber eq '2020019'
 }

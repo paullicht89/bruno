@@ -1,0 +1,27 @@
+info:
+  name: Update Sheet Rows
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: https://app.maptive.com/api/v2.0/spreadsheet/{{maint_devices_sheet}}/update/columns/values
+  body:
+    type: json
+    data: |-
+      { 
+        "data": { 
+          "column_0": "TEST_LOCATION_1A" 
+        }, 
+        "geocode": 1, 
+        "row_ids": [ 
+          "56081|3" 
+        ] 
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
