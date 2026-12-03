@@ -1,0 +1,22 @@
+meta {
+  name: Get Computers
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://webapi.splashtop.com/api/open/v1/teams/495235/computers?host_name=LCD-215-LT
+  body: none
+  auth: inherit
+}
+
+params:query {
+  host_name: LCD-215-LT
+  ~ids: 28282273
+  ~ids: 28282273,28290838
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

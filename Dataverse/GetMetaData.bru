@@ -5,19 +5,16 @@ meta {
 }
 
 get {
-  url: GET https://lcdelevator.crm.dynamics.com/api/data/v9.2/$metadata
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/$metadata
   body: none
-  auth: bearer
+  auth: inherit
 }
 
 headers {
   Accept: application/json
 }
 
-auth:bearer {
-  token: {{dv_token}}
-}
-
 settings {
   encodeUrl: true
+  timeout: 0
 }

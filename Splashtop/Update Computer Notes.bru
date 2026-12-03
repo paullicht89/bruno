@@ -1,0 +1,22 @@
+meta {
+  name: Update Computer Notes
+  type: http
+  seq: 10
+}
+
+put {
+  url: https://webapi.splashtop.com/api/open/v1/teams/495235/computers/91508547/update_note
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "note": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

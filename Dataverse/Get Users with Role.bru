@@ -1,0 +1,30 @@
+meta {
+  name: Get Users with Role
+  type: http
+  seq: 35
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/roles?$select=name,roleid&$filter=name eq 'Salesperson'&$expand=systemuserroles_association($select=fullname,systemuserid,domainname)
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: name,roleid
+  $filter: name eq 'Salesperson'
+  $expand: systemuserroles_association($select=fullname,systemuserid,domainname)
+  ~$filter: annotationid eq 'afa7eb3a-29bb-5905-a24f-b261b6f7fd66'
+  ~$filter: isdocument eq true
+  ~$select: annotationid,filename,mimetype,filesize,isdocument,objecttypecode,_objectid_value,_createdby_value,subject,notetext,createdon,modifiedon
+  ~$top: 1
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

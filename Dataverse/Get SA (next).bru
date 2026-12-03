@@ -1,0 +1,61 @@
+meta {
+  name: Get SA (next)
+  type: http
+  seq: 37
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/serviceappointments?$select=activityid,lcd_datesort,subject&$filter=lcd_datesort ne null&$count=true&$skiptoken=<cookie pagenumber="2" pagingcookie="%3ccookie%20page%3d%221%22%3e%3cactivityid%20last%3d%22%7b71BB5147-6645-F111-88B5-000D3A30641A%7d%22%20first%3d%22%7b6D464EA5-3542-F011-B4CC-000D3A30185F%7d%22%20%2f%3e%3c%2fcookie%3e" istracking="False" />
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: activityid,lcd_datesort,subject
+  $filter: lcd_datesort ne null
+  $count: true
+  $skiptoken: <cookie pagenumber="2" pagingcookie="%3ccookie%20page%3d%221%22%3e%3cactivityid%20last%3d%22%7b71BB5147-6645-F111-88B5-000D3A30641A%7d%22%20first%3d%22%7b6D464EA5-3542-F011-B4CC-000D3A30185F%7d%22%20%2f%3e%3c%2fcookie%3e" istracking="False" />
+  ~$top: 1
+}
+
+headers {
+  : 
+}
+
+script:post-response {
+  
+  const data = res.getBody();
+  const records = data.value || [];
+  
+  // Find Date Sort values that are NOT midnight UTC
+  const invalid = records
+    .filter(r => {
+      if (!r.lcd_datesort) return false;
+  
+      const time = r.lcd_datesort.split("T")[1]
+        ?.replace("Z", "");
+  
+      return time !== "00:00:00";
+    })
+    .map(r => ({
+      activityid: r.activityid,
+      subject: r.subject,
+      lcd_datesort: r.lcd_datesort
+    }));
+  
+  console.log(`Total records retrieved: ${records.length}`);
+  console.log(`Records with incorrect Date Sort: ${invalid.length}`);
+  console.log(JSON.stringify(invalid, null, 2));
+  
+  // Check for additional pages
+  if (data["@odata.nextLink"]) {
+    console.log("WARNING: Additional pages exist.");
+    console.log(data["@odata.nextLink"]);
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,49 @@
+meta {
+  name: Download Annotation Attachments
+  type: http
+  seq: 30
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/annotations({{ANNOTATION_GUID}})/documentbody/$value
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~$select: name,serviceid
+  ~$filter: statuscode eq 1
+}
+
+headers {
+  : 
+}
+
+vars:pre-request {
+  ANNOTATION_GUID: d8a2feed-4193-408a-893a-00004914e55c
+}
+
+script:post-response {
+  const fs = require('fs');
+  
+  let base64 = res.getBody();
+  
+  // Dataverse may return the Base64 as a JSON string
+  if (typeof base64 === 'string') {
+    base64 = base64.replace(/^"|"$/g, '');
+  }
+  
+  const buffer = Buffer.from(base64, 'base64');
+  
+  fs.writeFileSync(
+    'C:/Temp/20240723_112012.jpg',
+    buffer
+  );
+  
+  console.log('File saved.');
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

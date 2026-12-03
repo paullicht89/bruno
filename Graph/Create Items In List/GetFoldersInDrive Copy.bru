@@ -1,0 +1,20 @@
+meta {
+  name: GetFoldersInDrive Copy
+  type: http
+  seq: 10
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/drives/b!maevyBUfP0GgLAsmoBY7eN8BSvFlTw9KnXnW9JcvNmY9j3Uhajr5R74t6mhJb7Y9/items/01YF3TWBBISJORJJZV25GYI32PI6W2SZ25/children
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{msTokenGraph}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

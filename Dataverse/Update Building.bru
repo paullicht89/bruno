@@ -1,0 +1,26 @@
+meta {
+  name: Update Building
+  type: http
+  seq: 28
+}
+
+patch {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_buildinglocations(92d56c25-1caa-ec11-9840-000d3a307669)
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+}
+
+body:json {
+  {
+    "lcd_updateroute": false
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

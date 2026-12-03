@@ -1,0 +1,23 @@
+auth {
+  mode: oauth2
+}
+
+auth:oauth2 {
+  grant_type: client_credentials
+  access_token_url: https://login.microsoftonline.com/{{tenant_id}}/oauth2/v2.0/token
+  refresh_token_url: 
+  client_id: {{client_id}}
+  client_secret: {{client_secret}}
+  scope: https://api.businesscentral.dynamics.com/.default
+  credentials_placement: body
+  credentials_id: credentials
+  token_placement: header
+  token_header_prefix: Bearer
+  auto_fetch_token: true
+  auto_refresh_token: false
+}
+
+vars:pre-request {
+  co_FB_Sanbox: 6289ef34-659c-ef11-8a6b-6045bd83da06
+  co_LCD_Elev: 4ac54d31-2596-ef11-8a6b-000d3a033c37
+}

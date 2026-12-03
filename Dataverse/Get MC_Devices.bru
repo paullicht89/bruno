@@ -1,0 +1,26 @@
+meta {
+  name: Get MC_Devices
+  type: http
+  seq: 23
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_maintenancecontract_devicesset?$expand=new_serlocid($select=new_name,new_carnumber,fsip_buildinglocation,lcd_stops,new_carspeedfpm)
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $expand: new_serlocid($select=new_name,new_carnumber,fsip_buildinglocation,lcd_stops,new_carspeedfpm)
+  ~$select: name,serviceid
+  ~$filter: statuscode eq 1
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

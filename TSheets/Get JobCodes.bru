@@ -5,21 +5,18 @@ meta {
 }
 
 get {
-  url: https://rest.tsheets.com/api/v1/jobcodes?ids
+  url: https://rest.tsheets.com/api/v1/jobcodes
   body: none
-  auth: bearer
+  auth: inherit
 }
 
 params:query {
-  ids: null
-}
-
-auth:bearer {
-  token: {{token}}
+  ~ids: null
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }
 
 example {
@@ -49,8 +46,8 @@ example {
     }
   
     status: {
-      code: OK
-      text: 200
+      code: 200
+      text: OK
     }
   
     body: {

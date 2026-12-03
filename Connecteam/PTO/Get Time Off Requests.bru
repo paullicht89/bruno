@@ -1,0 +1,33 @@
+meta {
+  name: Get Time Off Requests
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://api.connecteam.com/time-off/v1/requests?startDate=2026-10-01&endDate=2026-10-31&statuses=approved&statuses=pending&statuses=denied
+  body: none
+  auth: inherit
+}
+
+params:query {
+  startDate: 2026-10-01
+  endDate: 2026-10-31
+  statuses: approved
+  statuses: pending
+  statuses: denied
+  ~userIds: 
+  ~limit: 100
+  ~offset: 0
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

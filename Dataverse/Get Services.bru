@@ -5,12 +5,13 @@ meta {
 }
 
 get {
-  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/services
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/services?$select=name,serviceid
   body: none
   auth: inherit
 }
 
 params:query {
+  $select: name,serviceid
   ~$filter: statuscode eq 1
 }
 

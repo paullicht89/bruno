@@ -7,7 +7,7 @@ meta {
 get {
   url: https://graph.microsoft.com/v1.0/groups?$filter=(securityEnabled eq false) and (mailEnabled eq true)
   body: none
-  auth: bearer
+  auth: inherit
 }
 
 params:query {
@@ -16,10 +16,6 @@ params:query {
 
 headers {
   ConsistencyLevel: eventual
-}
-
-auth:bearer {
-  token: {{msTokenGraph}}
 }
 
 settings {

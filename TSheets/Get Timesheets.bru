@@ -5,21 +5,19 @@ meta {
 }
 
 get {
-  url: https://rest.tsheets.com/api/v1/jobcodes?ids
+  url: https://rest.tsheets.com/api/v1/timesheets?start_date=2014-01-01
   body: none
-  auth: bearer
+  auth: inherit
 }
 
 params:query {
-  ids: null
-}
-
-auth:bearer {
-  token: {{token}}
+  start_date: 2014-01-01
+  ~ids: 1159008
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }
 
 example {

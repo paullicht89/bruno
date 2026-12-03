@@ -1,0 +1,16 @@
+meta {
+  name: GetItemsInDrive(Root)
+  type: http
+  seq: 7
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/drives/{{drive_it_documents}}/root/children
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

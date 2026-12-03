@@ -1,0 +1,28 @@
+meta {
+  name: PostFormSubmission
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://api.jotform.com/form/262166008585056/submissions
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/x-www-form-urlencoded
+}
+
+body:form-urlencoded {
+  submission[3]: Deirdre Tyson
+  submission[4]: 426
+  submission[6]: 2018009
+  submission[7]: 5781414
+  submission[8]: Actively Working
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

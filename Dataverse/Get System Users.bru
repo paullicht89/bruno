@@ -1,0 +1,29 @@
+meta {
+  name: Get System Users
+  type: http
+  seq: 27
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/systemusers?$select=fullname,systemuserid,domainname&$filter=fullname eq 'No Mechanic'
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: fullname,systemuserid,domainname
+  $filter: fullname eq 'No Mechanic'
+  ~$filter: Microsoft.Dynamics.CRM.Contains(PropertyName='fullname',PropertyValue='esposito')
+  ~$filter: statuscode eq 1
+  ~$filter: lcd_connecteamid eq '12345678'
+  ~$filter: fsip_employeenumber eq '2020019'
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

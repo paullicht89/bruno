@@ -5,13 +5,13 @@ meta {
 }
 
 get {
-  url: https://api.teamup.com/{{time_off_link}}/events?subcalendarId[]={{time_off_hris_cal}}
+  url: https://api.teamup.com/{{sandbox_test_link}}/events?subcalendarId[]={{sandbox_test_cal}}
   body: none
   auth: inherit
 }
 
 params:query {
-  subcalendarId[]: {{time_off_hris_cal}}
+  subcalendarId[]: {{sandbox_test_cal}}
 }
 
 headers {

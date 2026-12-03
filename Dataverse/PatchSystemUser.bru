@@ -5,7 +5,7 @@ meta {
 }
 
 patch {
-  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/systemusers(da8cc81f-1f5c-f011-bec2-0022480876c8)
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/systemusers(0af5f82b-0baa-ec11-9840-000d3a302927)
   body: json
   auth: bearer
 }
@@ -20,12 +20,11 @@ auth:bearer {
 
 body:json {
   {
-    "firstname": "Robert",
-    "lastname": "Burai",
-    "businessunitid@odata.bind": "/businessunits(c9e85d8b-8fa0-ec11-b400-000d3a58d68e)"
+    "lcd_teamupcalendarid": 15900084
   }
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

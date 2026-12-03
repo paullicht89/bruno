@@ -1,0 +1,27 @@
+meta {
+  name: Get PC System Hardware
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://webapi.splashtop.com/api/open/v1/teams/495235/inventory
+  body: json
+  auth: inherit
+}
+
+params:query {
+  ~ids: 28282273
+}
+
+body:json {
+  {
+    "ids": [28282273],
+    "fields": ["system","hardware","hardware.serial_number","hardware.motherboard.serial_number","hardware.motherboard.bios_serial_number","software"]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

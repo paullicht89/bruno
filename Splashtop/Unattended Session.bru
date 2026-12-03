@@ -1,0 +1,20 @@
+meta {
+  name: Unattended Session
+  type: http
+  seq: 8
+}
+
+connect {
+  url: st-business://com.splashtop.business/?account=${account}&uuid=${uuid}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  account: ${account}
+  uuid: ${uuid}
+}
+
+settings {
+  encodeUrl: true
+}

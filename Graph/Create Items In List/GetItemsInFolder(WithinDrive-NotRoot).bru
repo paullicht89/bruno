@@ -1,0 +1,16 @@
+meta {
+  name: GetItemsInFolder(WithinDrive-NotRoot)
+  type: http
+  seq: 13
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/drives/{{drive_it_documents}}/root:/Installers:/children
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

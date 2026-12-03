@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: https://api.connecteam.com/scheduler/v1/schedulers/{{mech_sched}}/shifts?sort=created_at&order=asc&limit=100&offset=0&startTime=1776052800&endTime=1776571200
+  url: https://api.connecteam.com/scheduler/v1/schedulers/{{mech_sched}}/shifts?sort=created_at&order=asc&offset=0&startTime=1785556800&endTime=1788148800&limit=500
   body: none
   auth: inherit
 }
@@ -13,10 +13,10 @@ get {
 params:query {
   sort: created_at
   order: asc
-  limit: 100
   offset: 0
-  startTime: 1776052800
-  endTime: 1776571200
+  startTime: 1785556800
+  endTime: 1788148800
+  limit: 500
 }
 
 settings {

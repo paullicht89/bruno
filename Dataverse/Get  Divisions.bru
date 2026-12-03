@@ -5,12 +5,13 @@ meta {
 }
 
 get {
-  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_divisions
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_divisions?$select=fsip_divisionid,fsip_divisionname
   body: none
   auth: inherit
 }
 
 params:query {
+  $select: fsip_divisionid,fsip_divisionname
   ~$filter: statuscode eq 1
 }
 

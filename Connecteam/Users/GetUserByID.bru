@@ -5,15 +5,20 @@ meta {
 }
 
 get {
-  url: https://api.connecteam.com/users/v1/users?limit=50&offset=0
+  url: https://api.connecteam.com/users/v1/users?limit=500&offset=0&userStatus=all&userIds=9682387&userIds=9682330
   body: none
   auth: inherit
 }
 
 params:query {
-  limit: 50
+  limit: 500
   offset: 0
+  userStatus: all
+  userIds: 9682387
+  userIds: 9682330
+  ~fullNames: paul licht
   ~order: asc
+  ~phoneNumbers: +15168041262
 }
 
 headers {

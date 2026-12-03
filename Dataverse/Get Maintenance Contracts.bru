@@ -1,0 +1,27 @@
+meta {
+  name: Get Maintenance Contracts
+  type: http
+  seq: 24
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_maintenancecontracts?$filter=fsip_maintenancecontractid eq 'ada93516-0f13-f111-8406-7ced8d6e65a4'&$expand=fsip_primarybuildinglocation($select=fsip_buildingid,fsip_street,fsip_city,lcd_region,fsip_provincestate,fsip_postalzip,lcd_buildingstatuss,_fsip_primarytech_value,fsip_longitude,fsip_latitude)
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $filter: fsip_maintenancecontractid eq 'ada93516-0f13-f111-8406-7ced8d6e65a4'
+  $expand: fsip_primarybuildinglocation($select=fsip_buildingid,fsip_street,fsip_city,lcd_region,fsip_provincestate,fsip_postalzip,lcd_buildingstatuss,_fsip_primarytech_value,fsip_longitude,fsip_latitude)
+  ~$select: name,serviceid
+  ~$filter: statuscode eq 1
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,16 @@
+meta {
+  name: Get Group Info
+  type: http
+  seq: 8
+}
+
+get {
+  url: https://webapi.splashtop.com/api/open/v1/teams/495235/groups
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

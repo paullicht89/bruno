@@ -1,0 +1,21 @@
+meta {
+  name: Start Unattended Session
+  type: http
+  seq: 11
+}
+
+get {
+  url: st-business://com.splashtop.business/?account=paull@lcdelevator.com&uuid=9df195b72026c6ffadd8306bc511eaf3
+  body: none
+  auth: inherit
+}
+
+params:query {
+  account: paull@lcdelevator.com
+  uuid: 9df195b72026c6ffadd8306bc511eaf3
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

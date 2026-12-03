@@ -5,17 +5,17 @@ meta {
 }
 
 get {
-  url: https://api.connecteam.com/time-clock/v1/time-clocks/{{tc_other}}/timesheet?startDate=2026-05-01&endDate=2026-05-01&userIds=9682376&activityTypes=time_off
+  url: https://api.connecteam.com/time-clock/v1/time-clocks/{{tc_mod}}/timesheet?startDate=2026-09-21&endDate=2026-09-27&userIds=9769011&activityTypes=shift
   body: none
   auth: inherit
 }
 
 params:query {
-  startDate: 2026-05-01
-  endDate: 2026-05-01
-  userIds: 9682376
-  activityTypes: time_off
-  ~activityTypes: shift
+  startDate: 2026-09-21
+  endDate: 2026-09-27
+  userIds: 9769011
+  activityTypes: shift
+  ~activityTypes: time_off
   ~activityTypes: manual_break
   ~groupIds: 
   ~jobIds: 

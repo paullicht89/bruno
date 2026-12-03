@@ -1,0 +1,31 @@
+meta {
+  name: Get System Users copy
+  type: http
+  seq: 38
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/EntityDefinitions(LogicalName='systemuser')/ManyToOneRelationships?$select=SchemaName,ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: SchemaName,ReferencingAttribute,ReferencedEntity,ReferencingEntityNavigationPropertyName
+  ~$select: fullname,systemuserid,domainname
+  ~$filter: fullname eq 'No Mechanic'
+  ~$filter: Microsoft.Dynamics.CRM.Contains(PropertyName='fullname',PropertyValue='esposito')
+  ~$filter: statuscode eq 1
+  ~$filter: lcd_connecteamid eq '12345678'
+  ~$filter: fsip_employeenumber eq '2020019'
+  ~$filter: lastname eq 'Licht'
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

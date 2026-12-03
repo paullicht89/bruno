@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "BusinessCentral",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

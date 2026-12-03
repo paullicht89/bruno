@@ -1,0 +1,26 @@
+meta {
+  name: Force Streamer Update
+  type: http
+  seq: 6
+}
+
+post {
+  url: https://webapi.splashtop.com/api/open/v1/teams/495235/computers/force_upgrade
+  body: json
+  auth: inherit
+}
+
+params:query {
+  ~ids: 28282273
+}
+
+body:json {
+  {
+    "ids": [28282273]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

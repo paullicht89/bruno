@@ -1,0 +1,21 @@
+meta {
+  name: Get Sites - All
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~search: IT
+  ~select: id,name,displayName,webUrl
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

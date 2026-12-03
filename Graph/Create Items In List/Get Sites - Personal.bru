@@ -1,0 +1,16 @@
+meta {
+  name: Get Sites - Personal
+  type: http
+  seq: 4
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/sites/lcdelevator-my.sharepoint.com:/personal/ericr_lcdelevator_com
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

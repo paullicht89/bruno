@@ -1,0 +1,16 @@
+meta {
+  name: GetCustomers
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.businesscentral.dynamics.com/v2.0/19d27df3-56bc-471d-88fb-037ddb8106f2/Production/api/v2.0/companies({{co_LCD_Elev}})/customers
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

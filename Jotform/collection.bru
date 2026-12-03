@@ -3,9 +3,14 @@ meta {
 }
 
 auth {
-  mode: none
+  mode: apikey
 }
 
+auth:apikey {
+  key: apiKey
+  value: {{api_key}}
+  placement: queryparams
+}
 vars:pre-request {
   jfapi: 
 }

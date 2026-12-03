@@ -5,17 +5,13 @@ meta {
 }
 
 get {
-  url: https://graph.microsoft.com/beta/deviceManagement/managedDevices?$filter=serialNumber eq 'RFCX31S4FFV'
+  url: https://graph.microsoft.com/beta/deviceManagement/managedDevices?$filter=serialNumber eq 'RFCX31TEYPJ'
   body: none
-  auth: bearer
+  auth: inherit
 }
 
 params:query {
-  $filter: serialNumber eq 'RFCX31S4FFV'
-}
-
-auth:bearer {
-  token: {{msTokenGraph}}
+  $filter: serialNumber eq 'RFCX31TEYPJ'
 }
 
 settings {

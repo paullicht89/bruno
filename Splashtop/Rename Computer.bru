@@ -1,0 +1,22 @@
+meta {
+  name: Rename Computer
+  type: http
+  seq: 4
+}
+
+put {
+  url: https://webapi.splashtop.com/api/open/v1/teams/495235/computers/91508547/rename
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "LCD-164-PC (Griselle Moran)"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

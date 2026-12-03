@@ -1,13 +1,18 @@
 meta {
   name: GetFoldersInDrive
   type: http
-  seq: 6
+  seq: 9
 }
 
 get {
-  url: https://graph.microsoft.com/v1.0/drives/{{drive_internalApps}}/root/children
+  url: https://graph.microsoft.com/v1.0/drives/b!hFMXkchNokqQerIdAPBwzt8BSvFlTw9KnXnW9JcvNmZBJ0XiZ7rcSpGDtBCFJRmu/root/children?$filter=name eq 'Maintenance_0107A3036A30EE11BDF4000D3A313A1F'&$select=name,id,webUrl
   body: none
   auth: inherit
+}
+
+params:query {
+  $filter: name eq 'Maintenance_0107A3036A30EE11BDF4000D3A313A1F'
+  $select: name,id,webUrl
 }
 
 settings {

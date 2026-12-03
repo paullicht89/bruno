@@ -1,0 +1,16 @@
+meta {
+  name: GetFoldersInDrive
+  type: http
+  seq: 9
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/drives/{{drive_internalApps}}/root/children
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

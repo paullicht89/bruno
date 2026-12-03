@@ -5,7 +5,7 @@ meta {
 }
 
 put {
-  url: https://api.connecteam.com/jobs/v1/jobs/{{SUB_TEST_1_ID}}
+  url: https://api.connecteam.com/jobs/v1/jobs/01d829e7-13b7-43c7-a934-3c7efb773c60
   body: json
   auth: inherit
 }
@@ -21,23 +21,27 @@ body:json {
       "assign": { "type": "both" },
       "customFields": [
           {
-              "customFieldId": {{CF_CERTIFIED}},
-              "value": [{"id": {{VALUE_CERTIFIED_NA}}}]
+              "customFieldId": 7983920,
+              "value": [{"id": 1}]
           },
           {
-              "customFieldId": {{CF_PROJNO}},
-              "value": "PROJ-001TEST"
+              "customFieldId": 7983981,
+              "value": "PROJ-0001031"
           },
           {
-              "customFieldId": {{CF_PRESTIGE}},
-              "value": "TestCode"
+              "customFieldId": 8408517,
+              "value": "0da4cbb8-4f30-ed11-9db1-0022480402e8"
+          },
+          {
+              "customFieldId": 8408518,
+              "value": "46951c43-d128-ef11-840b-000d3a32e8ec"
           }
       ],
       "useParentData": false,
-      "parentId": "{{TEST_JOB_ID}}",
-      "title": "SUB_TEST_1",
-      "code": "code",
-      "description": "desc"
+      "parentId": "aa83c45d-7cef-48e5-86e4-fa8f2d924781",
+      "title": "1 East 70th Street (PROJ-0001031)",
+      "code": "WO-55767-S1L2Q",
+      "description": "Mod & Construction Jobs. Each sub-job is noted by the location or name of the building/job followed by the project number associated with it. The code of each sub-job is the affiliated work order in Fieldboss that will be tracking the labor hours."
   }
 }
 
@@ -51,6 +55,9 @@ vars:pre-request {
   VALUE_CERTIFIED_PWState: 1763402681360
   VALUE_CERTIFIED_PWFed: 1763404773564
   VALUE_CERTIFIED_CERTONLY: 1763402673658
+  CF_PROJGUID: 8408517
+  CF_WOGUID: 8408518
+  MODCON_JOBID: aa83c45d-7cef-48e5-86e4-fa8f2d924781
 }
 
 settings {

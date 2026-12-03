@@ -1,0 +1,24 @@
+meta {
+  name: Get User Object ID
+  type: http
+  seq: 9
+}
+
+get {
+  url: https://graph.microsoft.com/v1.0/users/plicht@lcdelevator.com?$select=id,displayName,userPrincipalName
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: id,displayName,userPrincipalName
+}
+
+headers {
+  ConsistencyLevel: eventual
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

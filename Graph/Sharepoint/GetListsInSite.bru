@@ -1,13 +1,84 @@
 meta {
   name: GetListsInSite
   type: http
-  seq: 5
+  seq: 8
 }
 
-get {
-  url: https://graph.microsoft.com/v1.0/sites/a35b95fe-5116-4a1f-b1ff-0b34217752d0/lists
-  body: none
+post {
+  url: https://graph.microsoft.com/v1.0/$batch
+  body: json
   auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "requests": [
+      {
+        "id": "1",
+        "method": "POST",
+        "url": "/sites/lcdelevator.sharepoint.com,cac23657-c591-41de-9007-482bf6c73a2b,bcb5a95b-d767-4654-81d9-7a4f8ce6b75d/lists/48157496-bc31-4aea-a0e5-7a10e5870a98/items",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fields": {
+            "Title": "Ryan Rivera",
+            "mech_guid": "5e97ff91-b5c9-ed11-b596-6045bd03814f",
+            "RouteName": "MANHATTANVILLE"
+          }
+        }
+      },
+      {
+        "id": "2",
+        "method": "POST",
+        "url": "/sites/lcdelevator.sharepoint.com,cac23657-c591-41de-9007-482bf6c73a2b,bcb5a95b-d767-4654-81d9-7a4f8ce6b75d/lists/48157496-bc31-4aea-a0e5-7a10e5870a98/items",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fields": {
+            "Title": "Robert Burai",
+            "mech_guid": "35991f2e-7b5e-f011-bec2-0022480876c8",
+            "RouteName": "BK-1"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "method": "POST",
+        "url": "/sites/lcdelevator.sharepoint.com,cac23657-c591-41de-9007-482bf6c73a2b,bcb5a95b-d767-4654-81d9-7a4f8ce6b75d/lists/48157496-bc31-4aea-a0e5-7a10e5870a98/items",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fields": {
+            "Title": "Ulises Reyes",
+            "mech_guid": "f8c7b776-727e-ee11-8179-6045bd07e840",
+            "RouteName": "BX-1"
+          }
+        }
+      },
+      {
+        "id": "4",
+        "method": "POST",
+        "url": "/sites/lcdelevator.sharepoint.com,cac23657-c591-41de-9007-482bf6c73a2b,bcb5a95b-d767-4654-81d9-7a4f8ce6b75d/lists/48157496-bc31-4aea-a0e5-7a10e5870a98/items",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "fields": {
+            "Title": "Thomas G",
+            "mech_guid": "58f5f82b-0baa-ec11-9840-000d3a302927",
+            "RouteName": "HUD-1"
+          }
+        }
+      }
+    ]
+  }
 }
 
 settings {

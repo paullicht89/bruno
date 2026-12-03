@@ -1,0 +1,28 @@
+meta {
+  name: UpdateSA
+  type: http
+  seq: 36
+}
+
+patch {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/serviceappointments(42bc6c67-76d7-f111-a05b-70a8a5b32193)
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Prefer: return=representation,'odata.include-annotations="OData.Community.Display.V1.FormattedValue"
+}
+
+body:json {
+  {
+    "serviceid_serviceappointment@odata.bind": "/services(e21bcc80-dab1-ec11-9840-0022480b39ba)",
+    "subject": "Repair"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

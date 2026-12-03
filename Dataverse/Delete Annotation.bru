@@ -1,0 +1,37 @@
+meta {
+  name: Delete Annotation
+  type: http
+  seq: 33
+}
+
+patch {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/annotations(2ceda98f-539b-4c23-8fdf-c203bfaac3bf)
+  body: json
+  auth: inherit
+}
+
+params:query {
+  ~$filter: isdocument eq true
+  ~$select: annotationid,filename,mimetype,filesize,isdocument,objecttypecode,_objectid_value,_createdby_value,subject,notetext,createdon,modifiedon
+  ~$top: 1
+  ~$select: objecttypecode
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "documentbody": null,
+    "filename": null,
+    "mimetype": null,
+    "isdocument": false,
+    "notetext": "Document migrated to SharePoint:\nhttps://lcdelevator.sharepoint.com/sites/FIELDBOSSProduction/serviceappointment/Maintenance_EA75407D45F9EC11BB3D000D3A3B82FE/IMG_20220701_082830646.jpg"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

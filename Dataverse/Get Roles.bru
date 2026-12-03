@@ -1,0 +1,28 @@
+meta {
+  name: Get Roles
+  type: http
+  seq: 34
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/roles?$select=name,roleid
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $select: name,roleid
+  ~$filter: annotationid eq 'afa7eb3a-29bb-5905-a24f-b261b6f7fd66'
+  ~$filter: isdocument eq true
+  ~$select: annotationid,filename,mimetype,filesize,isdocument,objecttypecode,_objectid_value,_createdby_value,subject,notetext,createdon,modifiedon
+  ~$top: 1
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

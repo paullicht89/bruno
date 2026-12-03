@@ -1,17 +1,25 @@
 meta {
   name: CreateFolder
   type: http
-  seq: 2
+  seq: 5
 }
 
 post {
-  url: https://graph.microsoft.com/v1.0/drives/b!maevyBUfP0GgLAsmoBY7eN8BSvFlTw9KnXnW9JcvNmY9j3Uhajr5R74t6mhJb7Y9/root/children
-  body: none
-  auth: bearer
+  url: https://graph.microsoft.com/v1.0/sites/91175384-4dc8-4aa2-907a-b21d00f070ce/drives/b!hFMXkchNokqQerIdAPBwzt8BSvFlTw9KnXnW9JcvNmZBJ0XiZ7rcSpGDtBCFJRmu/root/children
+  body: json
+  auth: inherit
 }
 
-auth:bearer {
-  token: {{msTokenGraph}}
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "000_TEST_FOLDER_DELETE",
+    "folder": {},
+    "@microsoft.graph.conflictBehavior": "fail"
+  }
 }
 
 settings {

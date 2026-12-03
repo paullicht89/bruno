@@ -1,0 +1,35 @@
+meta {
+  name: Get Time Activites
+  type: http
+  seq: 5
+}
+
+get {
+  url: https://api.connecteam.com/time-clock/v1/time-clocks/{{tc_salary}}/time-activities?userIds=9769011&activityTypes=time_off
+  body: none
+  auth: inherit
+}
+
+params:query {
+  userIds: 9769011
+  activityTypes: time_off
+  ~startDate: 2026-05-11
+  ~endDate: 2026-05-11
+  ~activityTypes: shift
+  ~activityTypes: manual_break
+  ~groupIds: 
+  ~jobIds: 
+  ~isApproved: 
+  ~isLocked: 
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Get Balances
+  type: http
+  seq: 3
+}
+
+get {
+  url: https://api.connecteam.com/time-off/v1/policy-types/64e839d365dbaa1d7edd51b3/balances?userIds=9682320&limit=10&offset=0
+  body: none
+  auth: inherit
+}
+
+params:query {
+  userIds: 9682320
+  limit: 10
+  offset: 0
+}
+
+headers {
+  X-API-KEY: {{api_key}}
+  content-type: application/json
+  accept: application/json
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

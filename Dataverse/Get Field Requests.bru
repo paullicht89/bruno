@@ -1,0 +1,28 @@
+meta {
+  name: Get Field Requests
+  type: http
+  seq: 32
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/fsip_fieldrequests?$filter=fsip_fieldrequestid eq 'b5365bf9-b42e-4245-b6c4-000116ef3ed4'&$select=fsip_name,fsip_fieldrequestid,_fsip_buildinglocation_value,_fsip_device_value,_fsip_type_value
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $filter: fsip_fieldrequestid eq 'b5365bf9-b42e-4245-b6c4-000116ef3ed4'
+  $select: fsip_name,fsip_fieldrequestid,_fsip_buildinglocation_value,_fsip_device_value,_fsip_type_value
+  ~$top: 1
+  ~$select: objecttypecode
+  ~$expand: _fsip_buildinglocation_value
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

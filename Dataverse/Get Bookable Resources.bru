@@ -1,0 +1,31 @@
+meta {
+  name: Get Bookable Resources
+  type: http
+  seq: 41
+}
+
+get {
+  url: https://lcdelevator.crm.dynamics.com/api/data/v9.2/bookableresources?$top=1&$select=statuscode,name,_userid_value&$expand=UserId($select=fullname,domainname,systemuserid)
+  body: none
+  auth: inherit
+}
+
+params:query {
+  $top: 1
+  $select: statuscode,name,_userid_value
+  $expand: UserId($select=fullname,domainname,systemuserid)
+  ~$filter: fullname eq 'No Mechanic'
+  ~$filter: Microsoft.Dynamics.CRM.Contains(PropertyName='fullname',PropertyValue='esposito')
+  ~$filter: statuscode eq 1
+  ~$filter: lcd_connecteamid eq '12345678'
+  ~$filter: fsip_employeenumber eq '2020019'
+}
+
+headers {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

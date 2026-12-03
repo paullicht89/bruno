@@ -5,17 +5,19 @@ meta {
 }
 
 get {
-  url: https://rest.tsheets.com/api/v1/users
+  url: https://rest.tsheets.com/api/v1/users?first_name=michael
   body: none
-  auth: bearer
+  auth: inherit
 }
 
-auth:bearer {
-  token: {{token}}
+params:query {
+  first_name: michael
+  ~page: 1
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }
 
 example {
@@ -45,8 +47,8 @@ example {
     }
   
     status: {
-      code: OK
-      text: 200
+      code: 200
+      text: OK
     }
   
     body: {

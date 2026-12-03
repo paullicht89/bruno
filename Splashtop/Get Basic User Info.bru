@@ -1,0 +1,15 @@
+meta {
+  name: Get Basic User Info
+  type: http
+  seq: 2
+}
+
+get {
+  url: https://webapi.splashtop.com/api/open/v1/users/basic_info
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}
